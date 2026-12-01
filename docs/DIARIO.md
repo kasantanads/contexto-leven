@@ -2,6 +2,9 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: AP-08, ajuste: confirmação também no "Sim" e só na seção Saúde e segurança
+- Usuária: acrescentar a confirmação também quando o online for Sim; a confirmação obrigatória vale somente no AP-08. Em `docs/12-...` seção 10.1.
+
 ## 2026-12-01: AP-08 incluído na fase de saúde: confirmação obrigatória do professor mesmo com "Não"
 - **Pedido da usuária:** AP-08 entra; na seção Saúde e segurança, confirmação obrigatória do professor mesmo se o aluno marcou "Não" (refazer a pergunta na conversa presencial). Estrutura em `docs/12-...` seção 10; nada implementado, aguardando OK.
 

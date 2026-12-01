@@ -81,3 +81,8 @@ PA-01 a PA-06, PA-08, PA-09 (condições), PA-16 a PA-27, PAR-Q (PQ-01 a PQ-09),
 6. **Conduta/liberação continuam fora** (decisão de 24/11).
 7. Resumo, alertas e IA passam a carregar a confirmação e o relato presencial, destacando divergência entre o online e o presencial.
 8. Servidor: `save_presential_anamnesis` passa a exigir as confirmações aplicáveis (erro `health_required`), calculadas pelas respostas online da versão.
+
+### 10.1 Ajustes da usuária (01/12/2026)
+- **Item 4 muda:** a confirmação também vale quando o aluno marcou **Sim**. O professor refaz a pergunta ("você informou que tem ___; continua correto?"): **Sim, está correto** / **Não, quero corrigir**; se corrigir, abre o registro do tema. Em Sim, os registros por dor com a sugestão de condução continuam.
+- **Escopo da obrigatoriedade:** a confirmação obrigatória existe **somente na seção Saúde e segurança (AP-08)**. As demais perguntas da conversa presencial (AP-01 a AP-07 e AP-09) não ganham confirmação nem obrigatoriedade nova.
+- Resultado: nos 5 temas, a confirmação é sempre obrigatória, seja o online Sim ou Não.
