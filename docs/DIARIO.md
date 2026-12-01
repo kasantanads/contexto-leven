@@ -2,6 +2,13 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: teste de WhatsApp saiu com o domínio `exemplo.leven.com.br`; correção no ramo `fix/link-ficticio-teste-modelo` (commit `ec476bb`, NÃO mesclado)
+- **Relato da usuária:** a anamnese de teste disparada chegou com o link `https://exemplo.leven.com.br/`.
+- **[V, leitura do código]:** a string só existe no meu `anamnesisMessageTemplates.ts` (link de exemplo da **prévia**, que eu inventei). O botão de teste do cartão de envio (`AnamnesisDeliveryCard.tsx`, do colaborador) manda `renderTemplate(modelo)` pela ação `send_message_test` do `whatsapp-config`, com o prefixo "[TESTE]" e só para os números de teste; por isso o link de exemplo foi na mensagem. O envio **real** (`anamnesis-dispatch`) monta o link com `TRIAL_PUBLIC_ORIGIN` e não foi afetado (origem de produção registrada: `https://leventreinos.smartaccess.com.br`; não confirmei o valor atual da variável).
+- **Erro meu:** o domínio de exemplo era plausível (`leven.com.br` pode pertencer a terceiros) e a prévia, que eu pensei só para a tela, passou a ser usada em mensagem de verdade.
+- **Corrigido no ramo (só front):** a mensagem de teste troca `{{link}}` por `[link pessoal do aluno]` (sem endereço); a prévia usa `https://sua-academia.invalid/...` (domínio reservado, nunca resolve). Suíte **101 arquivos, 852 testes**; `tsc` limpo.
+- **Pendente:** OK da usuária para mesclar; ela publica. Nada a desfazer: a mensagem foi só para os números de teste.
+
 ## 2026-11-25: "Como conduzir" (PA-07) não gerado na pré-anamnese do aluno teste após trocar o provedor de IA (investigação, sem correção)
 - **Relato da usuária:** na pré-anamnese que acabou de preencher no aluno teste, o "Como conduzir" das prioridades não foi gerado; o resumo deu certo; ela trocou o agente (provedor/modelo).
 - **[V, banco, só leitura, 16:43 SP]:** `ai_settings`: OpenAI, modelo `gpt-6-luna`, temperatura 0,4, `max_tokens` 100000, atualizado 15:16 SP; chave OpenAI guardada. Prompt `pa07_direcionamento` ativo (1.541 + 54 caracteres). `ai_logs`: resumo com `gpt-6-luna` às 15:13 e 15:18 (funcionou); **nenhum log de `pa07_direcionamento` com a OpenAI**; o último é de 23/11 21:45 com Gemini; **nenhuma chamada de IA depois das 15:18**. A pré-anamnese nova (16:38, `client_pre`, 5 prioridades, LGPD aceita) está **sem resumo e sem direcionamento** gravados.
