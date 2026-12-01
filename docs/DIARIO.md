@@ -2,6 +2,12 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: novo modelo de pré-anamnese (HTML da usuária): comparação da PA-07 e plano (só análise)
+- **Entrada:** a usuária enviou o protótipo "Anamnese Leven atualizada, seção 09 dores" (HTML de 869 linhas; o caminho `C:\Users\...` não era acessível da nuvem, ela anexou o arquivo). Foco: PA-07.
+- **[V, arquivo x código]:** pergunta, limite 5, objetivos da PA-06 (32 itens, idênticos) e prazo (4 faixas) **não mudaram**. **Mudou:** a pergunta de detalhe da 1ª a 3ª ("O que você espera que melhore...", texto livre) vira "O que motiva você a alcançar este objetivo?" com **14 opções de múltipla escolha** (`motivadores`); o protótipo não valida motivadores nem prazo; a tela do professor traz **dicas fixas** por palavra-chave (conflita com a decisão de 23/11 de ser gerado por IA); posição repetida vira alerta (o Leven já esconde a posição). Inconsistência do próprio modelo sobre quando a PA-07 aparece.
+- **Documento:** `docs/11-novo-modelo-pre-anamnese-pa07.md` (comparação, impacto no app, plano em 7 fases, 6 decisões pendentes e itens fora da PA-07 anotados: dor com escala 0 a 10, cirurgias e medicamentos repetíveis, `hasHealth`).
+- **Pendente:** decisões da usuária; nada implementado.
+
 ## 2026-12-01: teste de WhatsApp com link real, no ramo `fix/teste-whatsapp-link-real` (NÃO mesclado)
 - **Pedido da usuária:** "eu quero um link de teste, igual existia antes" (a mensagem de teste chegou com `[link pessoal do aluno]`, resultado esperado da correção anterior).
 - **Feito no ramo (só front):** o botão "Disparar para teste" pega a aula teste manual **TESTE** futura mais próxima e chama a ação `copy_link` da função existente `trial-preanamnesis`; o link real vai na mensagem de teste (só números de teste). Sem aula TESTE futura, avisa como criar; recusas da função (aguarde 15 minutos, limite de reenvios, preenchida, aula já começou) viram mensagens claras; o texto com o link não passa de 490 caracteres e o link nunca é cortado. Sem função nova nem migração.
