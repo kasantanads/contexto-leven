@@ -2,6 +2,13 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: teste de WhatsApp com link real, no ramo `fix/teste-whatsapp-link-real` (NÃO mesclado)
+- **Pedido da usuária:** "eu quero um link de teste, igual existia antes" (a mensagem de teste chegou com `[link pessoal do aluno]`, resultado esperado da correção anterior).
+- **Feito no ramo (só front):** o botão "Disparar para teste" pega a aula teste manual **TESTE** futura mais próxima e chama a ação `copy_link` da função existente `trial-preanamnesis`; o link real vai na mensagem de teste (só números de teste). Sem aula TESTE futura, avisa como criar; recusas da função (aguarde 15 minutos, limite de reenvios, preenchida, aula já começou) viram mensagens claras; o texto com o link não passa de 490 caracteres e o link nunca é cortado. Sem função nova nem migração.
+- **Limites que valem (da ação "Copiar link") [V, `trialRules.ts`]:** no máximo 3 links por aula TESTE, 15 minutos entre eles, nenhum depois de preenchida; cada geração **substitui o link anterior dessa aula TESTE** (só dela). O teste depende também das chaves de envio e do endereço público configurados.
+- **Testes (rodados por mim):** suíte **103 arquivos, 863 testes**; `tsc` limpo. **Não testei contra o banco real** (a ação depende de função e configuração em produção).
+- **Pendente:** OK para mesclar; a usuária publica e testa (precisa existir uma aula TESTE futura).
+
 ## 2026-12-01: link de exemplo do teste de WhatsApp mesclado em `main` do app (`ec476bb`); publicação com a usuária
 - **Pergunta da usuária:** "porque os commits não estão refletindo no lovable". **[V]** `main` do GitHub e `latest_commit_sha` do Lovable estavam iguais (`6f812d9`): não havia falha de sincronização; a correção estava só no ramo `fix/link-ficticio-teste-modelo`, que eu não tinha mesclado por falta de OK. Projeto aparece agora no workspace `P9Jm7QV161FaQiu7G8EZ` ("NFSe"), de novo diferente do anterior; última edição registrada no Lovable em 26/11.
 - **Pedido da usuária:** "então faz o merge". `main` não tinha andado; avanço rápido `6f812d9` → `ec476bb`; `tsc` limpo; suíte do ramo com 852 testes passando. **Não publiquei.**
