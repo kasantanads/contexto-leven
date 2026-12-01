@@ -2,6 +2,11 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: decisão de interface da dor (PA-11) no novo modelo
+- **Pergunta da usuária:** como as perguntas obrigatórias por dor devem aparecer (abrir no clique de cada região ou outro jeito).
+- **Decisão da usuária:** **escolher primeiro** as regiões e o **detalhe de cada dor abre automaticamente**, sem o aluno precisar selecionar nem clicar para abrir. **Não** aplicar os três ajustes sugeridos: o tempo continua em lista suspensa, o acompanhamento continua em duas perguntas Sim/Não (fisioterapeuta e médico) e os estados dos cartões não ganham rótulo extra. Implícito: uma região por registro (cada região marcada tem as suas respostas), escala de dor 0 a 10 mantida, os quatro campos obrigatórios por dor.
+- **Pendente (perguntado à usuária):** lista de 29 regiões plana ou agrupada só visualmente; detalhe abaixo da lista ou embaixo de cada região marcada; PA-12/PA-13/PA-15 em registros repetíveis e limites; AP-08 (decisões 5 a 7 do documento 12). Nada implementado.
+
 ## 2026-12-01: novo modelo de pré-anamnese: demais achados além da PA-07 (só análise)
 - **Pedido da usuária:** seguir para os próximos achados da comparação (a mescla da correção das caixas quadradas fica para depois).
 - **[V, comparação programática do HTML com `preanamnesisV2.ts`]:** só mudam PA-10 a PA-15 e o AP-08. Idênticos: PA-01 a PA-06, PA-08, PA-09, PA-16 a PA-27, PAR-Q, AP-01 a AP-07 e AP-09.
