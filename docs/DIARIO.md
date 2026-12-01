@@ -2,6 +2,11 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: `preanamnesis-public` reimplantada pelo agente do Lovable (23:14 UTC); falta a usuária publicar o site
+- **[V, resposta do agente `umsg_01m8sy6c…`, 1,3 crédito]:** deploy de **só** `preanamnesis-public` (`supabase--deploy_edge_functions`) terminou sem erro às **23:14 UTC** de 01/12, com o código de `8797f43` (a diferença para o HEAD dele, `f4bac21`, são só arquivos gerados). Chamada sem credenciais (`Bearer invalid`, corpo vazio) devolveu **400 "Link inválido, expirado ou já utilizado."**, esperado (não 404 nem 500). Sem outros arquivos, banco, funções, site, envios, IA ou EVO. O agente acrescentou uma entrada de implantação no `CHANGELOG.md` do app (commit `f4bac21`), então o `main` do app pode ter andado: buscar antes da próxima mescla. Créditos da usuária: 5 − 1,3 = ~3,7 (estimativa).
+- **Atenção:** a função nova já está no ar e o site ainda é o antigo: **qualquer aluno que enviar a pré-anamnese agora leva erro** até a usuária publicar o site.
+- **Pendente:** usuária publica o site imediatamente; depois aplico os ajustes de prompt (com OK) e conferimos com uma pré-anamnese nova e uma antiga.
+
 ## 2026-12-01: PA-07 (motivações) mesclado em `main` do app (`8797f43`); reimplantação de `preanamnesis-public` pedida ao Lovable
 - **Autorização da usuária:** "ainda tenho 5 créditos no Lovable, pode pedir pra ele; também pode mesclar na main e me mostrar como eu testo". `main` não tinha andado (`882f814`); avanço rápido; `tsc` limpo; suíte 103 arquivos, 878 testes. O Lovable passou a enxergar `8797f43` depois de alguns minutos.
 - **[LOVABLE] enviado, sem plano (`umsg_01m8sy6c…`, `wait=false`):** reimplantar SOMENTE `preanamnesis-public` (única função que valida e grava a pré-anamnese); proibido mexer em código, `.lovable/plan.md`, banco, outras funções, site, e-mail/WhatsApp, IA e EVO; conferir só o horário do deploy e que uma chamada sem credenciais devolve 4xx (não 404 nem 500), sem enviar nenhuma resposta. Antes de enviar: agente parado desde 26/11 (última mensagem dele era sobre reiniciar o banco). Custo esperado: ~1 crédito (usuária tem 5).
