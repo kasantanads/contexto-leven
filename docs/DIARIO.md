@@ -2,6 +2,14 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: PA-07 com motivações em múltipla escolha implementada no ramo `feat/pa07-motivadores` (commit `8797f43`, NÃO mesclado)
+- **Decisões da usuária:** manter o que o app já faz nos conflitos (posição ocupada escondida, direcionamento por IA, obrigatoriedade); o texto livre sai de vez; **até 4 motivações** por objetivo; motivação e prazo obrigatórios na 1ª a 3ª; a PA-07 aparece sempre que houver objetivo marcado; IA com as motivações como entrada e as dicas fixas só como reserva; sai "Sentir-se mais saudável" (**13 opções**).
+- **[V, feito no ramo, só front e regras compartilhadas]:** `PA07_MOTIVADORES`, `RANK_MOTIVADORES_MAX = 4`, `RANK_Q2` novo, dado gravado `{objetivo, prioridade, motivadores[], prazo_desejado}`; validação (mín. 1, máx. 4, só opções válidas, sem repetição); respostas antigas (texto livre e lista de textos) **legíveis** e não exigem reescrita quando a equipe corrige outro campo; `RankField` com 13 caixas e contador; cartão do professor com "Motivações" e, só sem texto da IA, a sugestão padrão rotulada "sem IA" (`priorityTips.ts`); entrada da IA com `motivacoes_do_aluno`; texto do admin ajustado.
+- **Testes (rodados por mim):** suíte **103 arquivos, 878 testes** passando; `tsc` limpo; lint dos arquivos alterados sem erro.
+- **Risco de implantação [V, leitura]:** só a função `preanamnesis-public` valida e grava (o fluxo do membro passa por ela). Site novo com função antiga barra o aluno (a antiga exige o texto livre); função nova com site antigo também. **Reimplantar `preanamnesis-public` e publicar juntos.** Reimplantar função hoje depende do Lovable (sem créditos) ou do jeito do colaborador.
+- **Prompts da IA:** `pa07_direcionamento` e `anamnesis_summary` falam em "resposta do aluno"; ajuste redigido em `docs/ai-pa07-motivadores-rascunho.md`, **não aplicado**.
+- **Pendente:** OK para mesclar; combinar a reimplantação de `preanamnesis-public`; aplicar os dois ajustes de prompt junto da publicação; testar com uma pré-anamnese nova e uma antiga.
+
 ## 2026-12-01: novo modelo de pré-anamnese (HTML da usuária): comparação da PA-07 e plano (só análise)
 - **Entrada:** a usuária enviou o protótipo "Anamnese Leven atualizada, seção 09 dores" (HTML de 869 linhas; o caminho `C:\Users\...` não era acessível da nuvem, ela anexou o arquivo). Foco: PA-07.
 - **[V, arquivo x código]:** pergunta, limite 5, objetivos da PA-06 (32 itens, idênticos) e prazo (4 faixas) **não mudaram**. **Mudou:** a pergunta de detalhe da 1ª a 3ª ("O que você espera que melhore...", texto livre) vira "O que motiva você a alcançar este objetivo?" com **14 opções de múltipla escolha** (`motivadores`); o protótipo não valida motivadores nem prazo; a tela do professor traz **dicas fixas** por palavra-chave (conflita com a decisão de 23/11 de ser gerado por IA); posição repetida vira alerta (o Leven já esconde a posição). Inconsistência do próprio modelo sobre quando a PA-07 aparece.
