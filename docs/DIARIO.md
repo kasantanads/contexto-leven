@@ -2,6 +2,13 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: site publicado com a PA-07 nova; prompts de IA ajustados no banco
+- **[V]** A usuária publicou o site. O pacote que o navegador baixa (`leventreinos.smartaccess.com.br`, `/assets/index-CjiR_gYE.js`) contém "O que motiva você a alcançar este objetivo?" e **não** contém mais "O que você espera que melhore no seu dia a dia". Função (23:14 UTC) e site já combinam.
+- **Ajuste dos prompts (OK da usuária: "sim"; escrita no banco de produção, sem passar pelo agente, sem crédito):** copia do original em `docs/sql/prompts-pa07-originais-2026-12-01.md`; antes de escrever, cada trecho existia exatamente 1 vez (6 de 6); `UPDATE` com guarda de tamanho (1.541 e 4.533). `pa07_direcionamento` 1.541 → **1.844** caracteres (descreve `motivacoes_do_aluno` e o texto antigo como legado, manda retomar as motivações marcadas, perguntas abertas se não houver nada, e acrescenta que as motivações não são diagnóstico). `anamnesis_summary` 4.533 → **4.598** ("use as motivações marcadas… ou a resposta em texto, em respostas antigas"; "quando houver poucas motivações ou nenhuma, sugira pontos…").
+- **[V, só leitura depois]:** textos novos presentes e antigos ausentes nos dois; blocos "Indicação" e "Lista permitida de cuidados" do resumo intactos; `active` verdadeiro; `user_template` (274 e 54) e `max_tokens` (100000, valor da usuária) inalterados. **Não gerei nenhuma IA para testar.**
+- **Reversão:** `replace()` com os trechos invertidos (originais no arquivo acima), conferindo 1.541 e 4.533.
+- **Pendente:** teste da usuária com pré-anamnese nova e antiga; o "Como conduzir" com `gpt-6-luna` nunca foi visto funcionando (investigação de hoje, sem causa confirmada).
+
 ## 2026-12-01: `preanamnesis-public` reimplantada pelo agente do Lovable (23:14 UTC); falta a usuária publicar o site
 - **[V, resposta do agente `umsg_01m8sy6c…`, 1,3 crédito]:** deploy de **só** `preanamnesis-public` (`supabase--deploy_edge_functions`) terminou sem erro às **23:14 UTC** de 01/12, com o código de `8797f43` (a diferença para o HEAD dele, `f4bac21`, são só arquivos gerados). Chamada sem credenciais (`Bearer invalid`, corpo vazio) devolveu **400 "Link inválido, expirado ou já utilizado."**, esperado (não 404 nem 500). Sem outros arquivos, banco, funções, site, envios, IA ou EVO. O agente acrescentou uma entrada de implantação no `CHANGELOG.md` do app (commit `f4bac21`), então o `main` do app pode ter andado: buscar antes da próxima mescla. Créditos da usuária: 5 − 1,3 = ~3,7 (estimativa).
 - **Atenção:** a função nova já está no ar e o site ainda é o antigo: **qualquer aluno que enviar a pré-anamnese agora leva erro** até a usuária publicar o site.
