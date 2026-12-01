@@ -2,6 +2,11 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: link de exemplo do teste de WhatsApp mesclado em `main` do app (`ec476bb`); publicação com a usuária
+- **Pergunta da usuária:** "porque os commits não estão refletindo no lovable". **[V]** `main` do GitHub e `latest_commit_sha` do Lovable estavam iguais (`6f812d9`): não havia falha de sincronização; a correção estava só no ramo `fix/link-ficticio-teste-modelo`, que eu não tinha mesclado por falta de OK. Projeto aparece agora no workspace `P9Jm7QV161FaQiu7G8EZ` ("NFSe"), de novo diferente do anterior; última edição registrada no Lovable em 26/11.
+- **Pedido da usuária:** "então faz o merge". `main` não tinha andado; avanço rápido `6f812d9` → `ec476bb`; `tsc` limpo; suíte do ramo com 852 testes passando. **Não publiquei.**
+- **Pendente:** conferir se o Lovable passa a enxergar `ec476bb`; a usuária publica e dispara o teste de WhatsApp para ver `[link pessoal do aluno]` no lugar do endereço.
+
 ## 2026-12-01: teste de WhatsApp saiu com o domínio `exemplo.leven.com.br`; correção no ramo `fix/link-ficticio-teste-modelo` (commit `ec476bb`, NÃO mesclado)
 - **Relato da usuária:** a anamnese de teste disparada chegou com o link `https://exemplo.leven.com.br/`.
 - **[V, leitura do código]:** a string só existe no meu `anamnesisMessageTemplates.ts` (link de exemplo da **prévia**, que eu inventei). O botão de teste do cartão de envio (`AnamnesisDeliveryCard.tsx`, do colaborador) manda `renderTemplate(modelo)` pela ação `send_message_test` do `whatsapp-config`, com o prefixo "[TESTE]" e só para os números de teste; por isso o link de exemplo foi na mensagem. O envio **real** (`anamnesis-dispatch`) monta o link com `TRIAL_PUBLIC_ORIGIN` e não foi afetado (origem de produção registrada: `https://leventreinos.smartaccess.com.br`; não confirmei o valor atual da variável).
