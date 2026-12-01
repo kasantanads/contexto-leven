@@ -2,6 +2,12 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: caixas das motivações (PA-07) e do AP-08 pareciam botão de rádio; correção no ramo `fix/checkbox-quadrado` (NÃO mesclado)
+- **Relato da usuária:** as motivações "devem ser checkbox, rádio dá a impressão de uma seleção apenas".
+- **[V, código e CSS]:** os componentes já eram `Checkbox` (múltipla escolha), mas o `Checkbox` compartilhado usa `rounded-sm`, que neste app é `--radius (0,75rem) − 4px` = 8px; numa caixa de 16px isso é um **círculo**. Vale para **todas** as caixas de seleção do app, não só as minhas.
+- **Corrigido no ramo (só os grupos que eu criei: motivações da PA-07 e as do AP-08):** caixa de 20px com raio 4px (`SQUARE_CHECKBOX`); o `Checkbox` compartilhado ficou **intocado**. Suíte 103 arquivos, **880 testes** passando; `tsc` limpo. Não conferi o desenho no navegador (só pela regra de CSS).
+- **Pendente:** OK para mesclar e publicar; decisão sobre corrigir o `Checkbox` compartilhado para o app inteiro (muda a aparência de várias telas).
+
 ## 2026-12-01: site publicado com a PA-07 nova; prompts de IA ajustados no banco
 - **[V]** A usuária publicou o site. O pacote que o navegador baixa (`leventreinos.smartaccess.com.br`, `/assets/index-CjiR_gYE.js`) contém "O que motiva você a alcançar este objetivo?" e **não** contém mais "O que você espera que melhore no seu dia a dia". Função (23:14 UTC) e site já combinam.
 - **Ajuste dos prompts (OK da usuária: "sim"; escrita no banco de produção, sem passar pelo agente, sem crédito):** copia do original em `docs/sql/prompts-pa07-originais-2026-12-01.md`; antes de escrever, cada trecho existia exatamente 1 vez (6 de 6); `UPDATE` com guarda de tamanho (1.541 e 4.533). `pa07_direcionamento` 1.541 → **1.844** caracteres (descreve `motivacoes_do_aluno` e o texto antigo como legado, manda retomar as motivações marcadas, perguntas abertas se não houver nada, e acrescenta que as motivações não são diagnóstico). `anamnesis_summary` 4.533 → **4.598** ("use as motivações marcadas… ou a resposta em texto, em respostas antigas"; "quando houver poucas motivações ou nenhuma, sugira pontos…").
