@@ -2,6 +2,15 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: novo modelo de pré-anamnese: demais achados além da PA-07 (só análise)
+- **Pedido da usuária:** seguir para os próximos achados da comparação (a mescla da correção das caixas quadradas fica para depois).
+- **[V, comparação programática do HTML com `preanamnesisV2.ts`]:** só mudam PA-10 a PA-15 e o AP-08. Idênticos: PA-01 a PA-06, PA-08, PA-09, PA-16 a PA-27, PAR-Q, AP-01 a AP-07 e AP-09.
+- **Bloco de saúde:** PA-11 vira **registros repetíveis** (região com lado em 29 opções, tempo em 4 faixas, **intensidade 0 a 10**, fisioterapeuta S/N, médico S/N; todos obrigatórios); PA-12 perde "lesão" (só cirurgia); PA-13 vira registros (qual, quando, como está; saem "limita movimentos" e "procurou profissional"); PA-15 vira registros de medicamento.
+- **AP-08 redesenhado:** aparece sempre que PA-10 foi respondida; sem os campos em múltipla escolha; cartão só-leitura por dor com texto livre obrigatório; confirmações "essa informação continua correta?" para dor e cirurgia quando a resposta online foi "Não". **Conflita** com o AP-08 em caixas de 25/11 e com a conduta removida em 24/11.
+- **Falhas do protótipo:** "selecione apenas uma região" com caixas de seleção; resumo escreveria "[object Object]" para PA-11; tabela do desenvolvedor desatualizada; sem limite de registros.
+- **[V, banco, só leitura]:** `submit_trial_preanamnesis`, `submit_member_preanamnesis` e `review_preanamnesis_answers` gravam PA-11/13/15 em `student_injuries`, `student_surgeries` e `student_medications` com um registro só → migração necessária.
+- **Documento:** `docs/12-novo-modelo-pre-anamnese-demais-achados.md` (comparação, conflitos, impacto, plano em 6 fases, 7 decisões). **Nada implementado.**
+
 ## 2026-12-01: caixas das motivações (PA-07) e do AP-08 pareciam botão de rádio; correção no ramo `fix/checkbox-quadrado` (NÃO mesclado)
 - **Relato da usuária:** as motivações "devem ser checkbox, rádio dá a impressão de uma seleção apenas".
 - **[V, código e CSS]:** os componentes já eram `Checkbox` (múltipla escolha), mas o `Checkbox` compartilhado usa `rounded-sm`, que neste app é `--radius (0,75rem) − 4px` = 8px; numa caixa de 16px isso é um **círculo**. Vale para **todas** as caixas de seleção do app, não só as minhas.
