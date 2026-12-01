@@ -2,6 +2,9 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: AP-08 incluído na fase de saúde: confirmação obrigatória do professor mesmo com "Não"
+- **Pedido da usuária:** AP-08 entra; na seção Saúde e segurança, confirmação obrigatória do professor mesmo se o aluno marcou "Não" (refazer a pergunta na conversa presencial). Estrutura em `docs/12-...` seção 10; nada implementado, aguardando OK.
+
 ## 2026-12-01: escopo fechado do bloco de saúde (PA-10 a PA-15): detalhe abaixo da lista, regiões agrupadas
 - **Decisões da usuária:** detalhe de cada dor **abaixo da lista**; lista de 29 regiões **agrupada por área do corpo** (visual). Pediu o resumo dos entregáveis. Escopo e suposições em `docs/12-...` seção 9. Nada implementado; aguardando o veto ou OK das suposições (PA-12 só cirurgia; PA-13 e PA-15 repetíveis com limites 3 e 10; AP-08 fora desta fase).
 

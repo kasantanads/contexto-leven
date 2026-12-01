@@ -68,3 +68,16 @@ PA-01 a PA-06, PA-08, PA-09 (condições), PA-16 a PA-27, PAR-Q (PQ-01 a PQ-09),
 **Suposições adotadas até a usuária vetar:** PA-12 pergunta só de cirurgia; PA-13 e PA-15 em registros repetíveis como no protótipo (cirurgia: qual, quando, como está; medicamento: nome e finalidade), limites sugeridos de 3 cirurgias e 10 medicamentos; AP-08 **fora** desta fase.
 
 **Gravação no banco (proposta):** `student_injuries` uma linha por região (`region` = região; `notes` = tempo, intensidade, fisioterapeuta e médico); `student_surgeries` uma linha por cirurgia (`description` = qual; `notes` = quando e como está); `student_medications` uma linha por medicamento (`description` = nome; `notes` = finalidade). Formato antigo continua aceito.
+
+## 10. AP-08 entra na fase (decisão de 01/12/2026) — estrutura, NADA implementado
+**Pedido da usuária:** incluir o AP-08. Na seção "Saúde e segurança" deve haver uma **confirmação obrigatória do professor mesmo quando o aluno marcou "Não"**: o professor **refaz a pergunta ao aluno** na conversa presencial.
+
+**Desenho proposto (recomendado; baseado no protótipo, mantendo as caixas de 25/11):**
+1. **O AP-08 passa a aparecer sempre**, não só com gatilho (senão não haveria onde confirmar o "Não").
+2. **Cinco confirmações**, uma por tema, cada uma só aparece quando a resposta online foi "Não": dor ou lesão (PA-10), cirurgia (PA-12), medicamento (PA-14), condição clínica (PA-09 "Nenhuma") e PAR-Q (todas "Não"). Texto: "Na pré-anamnese você informou que não ___. Essa informação continua correta?" com **Sim, está correto** / **Não, quero informar ___**.
+3. Se o aluno **mudar a resposta**, abre o registro daquele tema (dor: tipo, regiões agrupadas, tempo, intensidade 0–10, contexto; cirurgia: qual, quando, como está; medicamento: nome e finalidade; condição: qual e situação), tudo obrigatório. **A resposta online não é alterada**; o relato fica só no AP-08, identificado como "informado presencialmente".
+4. Se o aluno marcou **Sim**, vale o que já existe (caixas do AP-08) mais, **por dor**, um campo de registro do professor com sugestão de condução (como no protótipo). Sem confirmação extra.
+5. **Obrigatório ao salvar** (tela e servidor): todas as confirmações aplicáveis respondidas e os registros abertos completos. Substitui a regra de 25/11 "basta um campo". Versões já salvas continuam sem cobrança.
+6. **Conduta/liberação continuam fora** (decisão de 24/11).
+7. Resumo, alertas e IA passam a carregar a confirmação e o relato presencial, destacando divergência entre o online e o presencial.
+8. Servidor: `save_presential_anamnesis` passa a exigir as confirmações aplicáveis (erro `health_required`), calculadas pelas respostas online da versão.
