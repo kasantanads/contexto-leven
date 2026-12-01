@@ -2,6 +2,9 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-01: escopo fechado do bloco de saúde (PA-10 a PA-15): detalhe abaixo da lista, regiões agrupadas
+- **Decisões da usuária:** detalhe de cada dor **abaixo da lista**; lista de 29 regiões **agrupada por área do corpo** (visual). Pediu o resumo dos entregáveis. Escopo e suposições em `docs/12-...` seção 9. Nada implementado; aguardando o veto ou OK das suposições (PA-12 só cirurgia; PA-13 e PA-15 repetíveis com limites 3 e 10; AP-08 fora desta fase).
+
 ## 2026-12-01: decisão de interface da dor (PA-11) no novo modelo
 - **Pergunta da usuária:** como as perguntas obrigatórias por dor devem aparecer (abrir no clique de cada região ou outro jeito).
 - **Decisão da usuária:** **escolher primeiro** as regiões e o **detalhe de cada dor abre automaticamente**, sem o aluno precisar selecionar nem clicar para abrir. **Não** aplicar os três ajustes sugeridos: o tempo continua em lista suspensa, o acompanhamento continua em duas perguntas Sim/Não (fisioterapeuta e médico) e os estados dos cartões não ganham rótulo extra. Implícito: uma região por registro (cada região marcada tem as suas respostas), escala de dor 0 a 10 mantida, os quatro campos obrigatórios por dor.

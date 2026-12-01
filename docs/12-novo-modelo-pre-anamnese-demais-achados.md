@@ -59,3 +59,12 @@ PA-01 a PA-06, PA-08, PA-09 (condições), PA-16 a PA-27, PAR-Q (PQ-01 a PQ-09),
 5. **AP-08, o ponto mais sensível** (recomendação: **manter as caixas que você pediu em 25/11** e **acrescentar** do modelo novo apenas a confirmação "essa informação continua correta?" para dor e cirurgia e o cartão do relato do aluno por dor): (A) adotar o AP-08 do protótipo no lugar do atual; (B) manter o atual e acrescentar as confirmações (recomendado); (C) outro desenho.
 6. **Quando o AP-08 aparece:** sempre (como no protótipo) ou só com gatilho (como hoje)? E, se for sempre, o que fica obrigatório?
 7. Conduta e liberação: **seguem removidas** (decisão de 24/11), certo?
+
+## 9. Escopo da fase "bloco de saúde" (PA-10 a PA-15), definido em 01/12/2026
+**Decidido pela usuária:** escolher primeiro as regiões e o **detalhe de cada dor abre sozinho**, **abaixo da lista**, numa seção "Detalhe de cada dor"; a lista de 29 regiões **agrupada por área do corpo** (só visual). Quatro perguntas obrigatórias por dor: tempo (lista suspensa), intensidade 0 a 10, fisioterapeuta (Sim/Não) e médico (Sim/Não). Sem os ajustes opcionais sugeridos. Uma região por registro.
+
+**Grupos (29 regiões, opções iguais às do protótipo):** Cabeça e pescoço (Cabeça, Pescoço) · Coluna (cervical, torácica, lombar) · Membros superiores (ombro, braço, cotovelo, antebraço, punho, mão, cada um direito e esquerdo = 12) · Quadril e membros inferiores (quadril, coxa, joelho, perna, tornozelo, pé, cada um direito e esquerdo = 12).
+
+**Suposições adotadas até a usuária vetar:** PA-12 pergunta só de cirurgia; PA-13 e PA-15 em registros repetíveis como no protótipo (cirurgia: qual, quando, como está; medicamento: nome e finalidade), limites sugeridos de 3 cirurgias e 10 medicamentos; AP-08 **fora** desta fase.
+
+**Gravação no banco (proposta):** `student_injuries` uma linha por região (`region` = região; `notes` = tempo, intensidade, fisioterapeuta e médico); `student_surgeries` uma linha por cirurgia (`description` = qual; `notes` = quando e como está); `student_medications` uma linha por medicamento (`description` = nome; `notes` = finalidade). Formato antigo continua aceito.
