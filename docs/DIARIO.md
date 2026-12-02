@@ -2,6 +2,12 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-02: bloco de saúde (PA-10 a PA-15) e AP-08 implementados no ramo `feat/bloco-saude-ap08` (NÃO mesclado, NÃO aplicado)
+- **Feito (só no ramo, 906 testes passando, `tsc` limpo):** regras compartilhadas (`preanamnesisV2.ts`: dor por região, cirurgia e medicamento repetíveis, formato antigo legível, "[object Object]" corrigido), telas (`HealthRecords.tsx`: lista de 29 regiões agrupada em 4 áreas, "Detalhe de cada dor" abaixo, confirmação ao remover, cartões de cirurgia (até 3) e medicamento (até 10); mesmo componente no editor de correção), IA (uma linha por dor, cirurgia e medicamento; AP-08 com limite maior), AP-08 sempre presente com **confirmação obrigatória por tema** (dor ou lesão, cirurgia, medicamento, condição clínica, PAR-Q), relato obrigatório se o aluno corrigir, selo "Diverge do online", campo opcional de conversa por dor. Migração `0049_bloco_saude_ap08.sql` (funções auxiliares + reescrita das 3 RPCs a partir da definição atual do banco + trava do `save_presential_anamnesis`).
+- **Migração testada num Postgres 16 local** (funções do repositório → migração → conferência das definições e dos auxiliares; roda duas vezes sem duplicar). **Ainda não conferida contra o banco real:** a leitura das definições vivas esbarrou no limite de ações MCP do plano gratuito do Lovable ("tente de novo em N minutos"). A migração lê a definição viva e para sem alterar nada se um trecho não for encontrado.
+- **Para publicar (ordem):** (1) aplicar a migração, (2) mesclar o ramo no `main`, (3) reimplantar `preanamnesis-public` pelo agente do Lovable (gasta crédito; restam cerca de 3,7), (4) a usuária publica o site logo em seguida. Entre (1) e (4), quem salvar a conversa presencial no site antigo recebe recusa do servidor (mensagem antiga); entre (3) e (4) o aluno é barrado se o site e a função divergirem. Reversão: `docs/sql/0049-reversao-bloco-saude.sql`.
+- **Pendências desta fase:** OK da usuária para aplicar e mesclar; os ramos `fix/checkbox-quadrado` (já incluído neste ramo) e `fix/teste-whatsapp-link-real` seguem sem mesclar.
+
 ## 2026-12-01: AP-08, ajuste: confirmação também no "Sim" e só na seção Saúde e segurança
 - Usuária: acrescentar a confirmação também quando o online for Sim; a confirmação obrigatória vale somente no AP-08. Em `docs/12-...` seção 10.1.
 
