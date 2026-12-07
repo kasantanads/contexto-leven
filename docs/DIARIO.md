@@ -2,6 +2,11 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-07: link da pré-anamnese (recarregar, motivos): migração 0053 aplicada, função reimplantada; falta publicar o site
+- **Causa do "link expirado/já preenchido" ao recarregar:** a página apagava o token da barra de endereço e o lia só uma vez; o link estava válido no banco. **Correção** (`main` `177cafc`): token também no `sessionStorage` da aba, aviso antes de recarregar no meio do preenchimento e motivos separados (`expired`, `filled`, `replaced`, `rate`, `closed`, `invalid`) em `_shared/linkStatus.ts`. **Caso consultado:** um link de prospect que "expirou em menos de 7 dias" venceu no horário da aula (regra: menor entre a aula e 7 dias do envio); nenhum dado pessoal foi gravado aqui.
+- **Migração `0053`** (hash do link do aluno mantido depois de preenchido) rodada pela usuária e conferida no banco. **Registro do envio ao Lovable:** `last_edited_at` conferido (22:47 UTC, commit sincronizado), uma mensagem pedindo só a reimplantação de `preanamnesis-public` (0,5 crédito); POST sem credenciais com token inexistente respondeu 200 `valid:false reason:invalid`.
+- **Pendente:** a usuária publicar o site e testar (abrir um link, F5 no meio do formulário, link de aula já começada, link já usado).
+
 ## 2026-12-02: bloco de saúde e AP-08: migração aplicada, ramo mesclado, função reimplantada; falta publicar o site
 - **Migração 0049** rodada pela usuária no SQL editor; conferida por mim no banco (3 RPCs com os auxiliares, `save_presential_anamnesis` com a trava das confirmações, 4 definições originais no backup). **Ramo mesclado no `main`** (`1f9d406`, 906 testes). **Registro do envio ao Lovable:** conferido `last_edited_at` (00:07 UTC, commit sincronizado), uma mensagem pedindo a reimplantação só de `preanamnesis-public` (0,7 crédito); ele a reimplantou às 00:12 UTC e adicionou a linha no CHANGELOG (`a16f289`). Teste sem credenciais: 400 "Link inválido…" para token inexistente (a tela já trata erro como link inválido).
 - **Pendente:** a usuária publicar o site; depois testar (link de pré-anamnese com dor, cirurgia e medicamento; conversa presencial com as confirmações).
