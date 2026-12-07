@@ -2,6 +2,10 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-07: PA-07 (frase nova, 3 motivações) mesclada no `main` e `preanamnesis-public` reimplantada; falta publicar o site
+- `main` em `6c4b5ee` (977 testes). **Registro do envio ao Lovable:** `last_edited_at` conferido (23:13 UTC, commit `6c4b5ee` sincronizado), uma mensagem pedindo só a reimplantação de `preanamnesis-public` (**1,5 crédito**); ele a reimplantou às 23:14 UTC e o POST sem credenciais com token inexistente respondeu 200 `valid:false reason:invalid`. Saldo de créditos estimado: cerca de 1 (conferir no painel do Lovable).
+- **Pendente:** a usuária publicar o site (junto com o que já está no `main`: bloco de saúde, AP-08, link da pré-anamnese, PA-07). Migrações: nenhuma pendente.
+
 ## 2026-12-07: PA-07 frase nova e motivação em até 3 (ramo `feat/pa07-frase-nova-3-motivacoes`, NÃO mesclado); prompt ajustado; reimplantação fica para o fim
 - **Pedido da usuária:** nova frase da PA-07 no lugar da antiga (sem a dica e sem o contador de objetivos) e motivações travadas em 3. Ramo pronto (977 testes), sem migração; **a mesclagem e a reimplantação de `preanamnesis-public` ficam para o final**, junto com as outras alterações que a usuária ainda vai pedir (a função e o site devem ir juntos).
 - **Prompt `pa07_direcionamento` ajustado no banco (com o OK da usuária):** só o trecho "lista de até 4 opções" virou "lista de até 3 opções, ou até 4 em respostas enviadas antes de 07/12/2026". `anamnesis_summary` não foi tocado. Texto anterior e reversão em `docs/sql/prompts-pa07-antes-de-2026-12-07.md`.
