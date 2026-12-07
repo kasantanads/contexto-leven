@@ -2,6 +2,10 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-07: PA-07 frase nova e motivação em até 3 (ramo `feat/pa07-frase-nova-3-motivacoes`, NÃO mesclado); prompt ajustado; reimplantação fica para o fim
+- **Pedido da usuária:** nova frase da PA-07 no lugar da antiga (sem a dica e sem o contador de objetivos) e motivações travadas em 3. Ramo pronto (977 testes), sem migração; **a mesclagem e a reimplantação de `preanamnesis-public` ficam para o final**, junto com as outras alterações que a usuária ainda vai pedir (a função e o site devem ir juntos).
+- **Prompt `pa07_direcionamento` ajustado no banco (com o OK da usuária):** só o trecho "lista de até 4 opções" virou "lista de até 3 opções, ou até 4 em respostas enviadas antes de 07/12/2026". `anamnesis_summary` não foi tocado. Texto anterior e reversão em `docs/sql/prompts-pa07-antes-de-2026-12-07.md`.
+
 ## 2026-12-07: link da pré-anamnese (recarregar, motivos): migração 0053 aplicada, função reimplantada; falta publicar o site
 - **Causa do "link expirado/já preenchido" ao recarregar:** a página apagava o token da barra de endereço e o lia só uma vez; o link estava válido no banco. **Correção** (`main` `177cafc`): token também no `sessionStorage` da aba, aviso antes de recarregar no meio do preenchimento e motivos separados (`expired`, `filled`, `replaced`, `rate`, `closed`, `invalid`) em `_shared/linkStatus.ts`. **Caso consultado:** um link de prospect que "expirou em menos de 7 dias" venceu no horário da aula (regra: menor entre a aula e 7 dias do envio); nenhum dado pessoal foi gravado aqui.
 - **Migração `0053`** (hash do link do aluno mantido depois de preenchido) rodada pela usuária e conferida no banco. **Registro do envio ao Lovable:** `last_edited_at` conferido (22:47 UTC, commit sincronizado), uma mensagem pedindo só a reimplantação de `preanamnesis-public` (0,5 crédito); POST sem credenciais com token inexistente respondeu 200 `valid:false reason:invalid`.
