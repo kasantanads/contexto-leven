@@ -2,6 +2,9 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-08: plano do Aviso de Privacidade, consentimento de saúde e mensagens (LGPD): `docs/13-lgpd-consentimento-saude-plano.md`
+- **Pedido da usuária:** montar o plano para implementar o documento "Textos Base - Pré-Anamnese LGPD" (convite por WhatsApp, aviso de privacidade, tela de consentimento de saúde com aceite e recusa, confirmação, revogação, texto do responsável, checklist). **Nada implementado.** Cópia dos textos em `docs/13-anexo-textos-base-lgpd.md`. Plano em 5 fases (aviso e dados da empresa; consentimento de saúde no formulário; mensagens; revogação; retenção) e 8 decisões pendentes. **Os textos jurídicos precisam de revisão do DPO/advogado antes de publicar.** Saldo de créditos do Lovable perto de 1: juntar reimplantações.
+
 ## 2026-12-07: PA-07 (frase nova, 3 motivações) mesclada no `main` e `preanamnesis-public` reimplantada; falta publicar o site
 - `main` em `6c4b5ee` (977 testes). **Registro do envio ao Lovable:** `last_edited_at` conferido (23:13 UTC, commit `6c4b5ee` sincronizado), uma mensagem pedindo só a reimplantação de `preanamnesis-public` (**1,5 crédito**); ele a reimplantou às 23:14 UTC e o POST sem credenciais com token inexistente respondeu 200 `valid:false reason:invalid`. Saldo de créditos estimado: cerca de 1 (conferir no painel do Lovable).
 - **Pendente:** a usuária publicar o site (junto com o que já está no `main`: bloco de saúde, AP-08, link da pré-anamnese, PA-07). Migrações: nenhuma pendente.
