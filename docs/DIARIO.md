@@ -2,6 +2,10 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-09: conflito de sincronização Lovable x GitHub: causa e correção
+- **Causa [V]:** o commit `f04cf6f` do agente do Lovable (reimplantação de `preanamnesis-public`) **não chegou ao GitHub** (a conexão estava quebrada pela mudança de workspace). Ele só mexeu em `src/integrations/supabase/types.ts` (+31/-12: colunas `health_consent_*` em ordem alfabética e a tabela de backup `backup_function_defs_0060`). No GitHub, o mesmo arquivo tinha as minhas colunas acrescentadas à mão no fim, então os dois lados mexeram no **mesmo trecho** e o Lovable não conseguia juntar; o `HealthConsentCard.tsx` não existia no Lovable (404) e o `latest_commit_sha` ficou preso em `f04cf6f`.
+- **Correção (`main` `382d687`):** apliquei no `main` exatamente a mudança do `f04cf6f` (mesmo +31/-12), de modo que os dois lados ficam idênticos nesse trecho. Só tipos; 1018 testes e `tsc` limpos. Estado ao registrar: Lovable com `agentFinished: false` (processando). **Nada enviado ao Lovable.** Se a tela do Lovable ainda mostrar conflito, escolher a versão do GitHub é seguro (a única mudança só do Lovable está agora no GitHub).
+
 ## 2026-12-09: migração `0061` aplicada e conferida; `main` em `69c0f45`; falta reimplantar `preanamnesis-public` e publicar o site
 - Conferido no banco: tabela `health_consent_events` com RLS e 1 política, trigger de só acréscimo, as 2 funções; `student_health_consent` devolve `legacy` para um aluno existente. Lovable ainda no commit `f04cf6f` (sem sincronizar o `69c0f45`); projeto `ready` no workspace do Fernando. **Nada enviado ao Lovable ainda** (esperar a sincronização para não reimplantar código antigo).
 
