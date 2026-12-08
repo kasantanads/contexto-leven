@@ -2,6 +2,10 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-08: projeto movido para o workspace do Fernando; `preanamnesis-public` reimplantada (LGPD etapa 2); falta publicar o site
+- O projeto passou para o workspace `JiHRXyDwLpTekbglWFRm` (o do Fernando; o anterior era `726de0141629ec647725`, "Data Flow"). **Registro do envio ao Lovable:** `last_edited_at` 01:32 UTC e commit `f24ba66` sincronizado; uma mensagem pedindo só a reimplantação de `preanamnesis-public` (**0,5 crédito**); o agente reimplantou e o POST sem credenciais com token inexistente respondeu 200 `valid:false reason:invalid`. Commit automático do Lovable `f04cf6f` no `main`.
+- **Pendente:** a usuária publicar o site e testar (tela de consentimento: aceitar, recusar, menor de 18; indicador "Dado de saúde não informado" no professor; envio completo). Migrações: nenhuma pendente.
+
 ## 2026-12-08: LGPD etapa 2: migração 0060 aplicada e conferida; código no `main` (`f24ba66`); reimplantação BLOQUEADA por falta de créditos
 - Migração `0060` rodada pela usuária; conferida no banco (4 colunas, 3 funções reescritas com o bloco de saúde preservado, 3 backups em `backup_function_defs_0060`). `main` em `f24ba66` (inclui o PR #30 do Fernando, canais de revogação; `revocationChannel.ts` adaptado). Lovable sincronizado nesse commit, mas o projeto aparece com **`out_of_credits`**: **não foi enviado nada ao Lovable**. Sem reimplantar `preanamnesis-public` o site novo **não deve ser publicado** (a função antiga rejeitaria o envio sem o consentimento? Não: a função antiga não conhece `LGPD-S`; o site novo o enviaria e a função antiga o descartaria, deixando o consentimento sem registro). Pendente: repor créditos, combinar com o Fernando a ordem de reimplantação, reimplantar e só então publicar.
 
