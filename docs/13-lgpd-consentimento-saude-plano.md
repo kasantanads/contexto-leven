@@ -1,11 +1,18 @@
 # Plano: Aviso de Privacidade, consentimento de saúde e mensagens da pré-anamnese (LGPD)
 
-Estado: **plano de 07/12/2026, ajustado em 08/12/2026 depois de analisar o `main` do app (`f6e4397`).** Da parte do plano, só a **Fase 1a** foi implementada, por Fernando Moraes (veja a seção 0). Fonte: documento "Leven - Textos Base - Pré-Anamnese LGPD" da usuária (cópia em `docs/13-anexo-textos-base-lgpd.md`) e leitura do `main` do app (`6c4b5ee`). Sem dados pessoais. **Os textos jurídicos precisam de revisão do encarregado (DPO) ou de advogado antes de publicar; eu implemento o que está no documento, não valido o conteúdo legal.**
+Estado: **plano de 07/12/2026, ajustado em 08/12/2026 depois de analisar o `main` do app (`410d53c`).** Da parte do plano, só a **Fase 1a** foi implementada, por Fernando Moraes (veja a seção 0). Fonte: documento "Leven - Textos Base - Pré-Anamnese LGPD" da usuária (cópia em `docs/13-anexo-textos-base-lgpd.md`) e leitura do `main` do app (`6c4b5ee`). Sem dados pessoais. **Os textos jurídicos precisam de revisão do encarregado (DPO) ou de advogado antes de publicar; eu implemento o que está no documento, não valido o conteúdo legal.**
 
 ## 0. Atualização de 08/12/2026: o que o código já tem e o que isso muda [V, `main` `f6e4397`, banco conferido em leitura]
 **Já feito pelo Fernando (PR #27, migração `0055_unit_privacy_settings.sql`, aplicada no banco):**
 - Tabela `unit_privacy_settings` **por unidade** (não por rede, como eu havia proposto): razão social, CNPJ (numérico ou alfanumérico, com validação), endereço, encarregado (nome, e-mail, telefone), canal de revogação, fornecedor de WhatsApp, prazo de guarda do aluno (meses) e do lead (dias). Tela em **Unidades → Editar → Privacidade (LGPD)**, só administrador. `src/lib/unitPrivacy.ts` já tem `missingFields` (o que falta preencher). **Hoje nenhuma unidade tem dados** (0 linhas) e nada disso chega ao aluno.
 - Isso cobre o item 7 do documento (checklist) e a decisão 5 (campos e prazos): **a Fase 1 do plano passa a ser só a página pública do aviso e o uso desses campos** (Fase 1b), usando a tabela dele, sem criar outra. A chave de unidade da aula teste é a unidade do prospect/da aula.
+
+**Atualização dos PRs #28 e #29 (migração `0056_units_company_data.sql`, aplicada no banco; último commit `410d53c`):**
+- **Razão social, CNPJ e endereço passaram para o cadastro da unidade** (`units.legal_name`, `units.cnpj`, `units.address`). As colunas `controller_*` de `unit_privacy_settings` ficaram **sem uso**. A página do aviso lê a empresa de `units` e o resto de `unit_privacy_settings`.
+- **O que `missingFields` exige hoje para o aviso:** só o **e-mail do encarregado** e os **dois prazos de guarda**. **Lacuna:** o texto do aviso (item 2.1 do documento) precisa de razão social, CNPJ e endereço, que **não** entram nessa checagem. A Fase 1b deve bloquear a publicação também sem `units.legal_name`, `units.cnpj` e `units.address`.
+- **Regras de preenchimento que o texto do aviso e da tela de consentimento devem seguir:** canal de revogação em branco = vale o e-mail do encarregado; nome e telefone do encarregado opcionais; "Operador Whatsapp" opcional (o parágrafo do aviso sobre plataforma de terceiro só aparece se estiver preenchido).
+- **Banco hoje [V, 08/12]:** 4 unidades, **nenhuma** com razão social, CNPJ, endereço, e-mail do encarregado ou prazos preenchidos. A Fase 1b não publica nada enquanto isso não for preenchido.
+- **Numeração:** a próxima migração é **`0057`** (o `0056` já existe).
 
 **Alterações de 02/12 que mudam o plano:**
 - **Link único com visão do professor (PR #25, migrações 0053/0054) e conversa presencial pelo link (PR #26):** depois que o prospect preenche, o **mesmo link** abre, sem login, o resumo com alertas de saúde (PAR-Q, dor, lesão, medicamento) e o roteiro presencial, e permite salvar a conversa (`save_presential_anamnesis_by_link`). Vale 30 dias depois da aula. **O banco mostra que o interruptor `trial_public_link_mode` está LIGADO** em pelo menos um tenant, ou seja, isso está em uso. **Impacto direto na LGPD:** o aviso do documento promete acesso só do professor responsável e da coordenação, mas esse link dá acesso a quem o tiver, e o dono do link é o próprio prospect. Precisa de decisão antes de publicar o aviso (decisão 9).
@@ -13,7 +20,7 @@ Estado: **plano de 07/12/2026, ajustado em 08/12/2026 depois de analisar o `main
 - **Construtor de formulários (etapas 1 a 5, PRs #20 a #24):** ainda **não é usado pelo aluno**; o formulário público continua sendo o `preanamnesisV2.ts`. Por isso o consentimento de saúde entra no formulário atual; a paleta do construtor já tem o campo "Aceite" (grupo "Termos e consentimento") para uso futuro, e o bloco "Resumo por IA" tem "marcações que a IA pode ler" (saúde, lesão, medicamento): **a IA do construtor também deverá respeitar recusa e revogação**.
 - **Meu bloco de saúde e o AP-08 (0049 a 0052)** não mudam o consentimento (continua a caixa única da 1ª tela), mas definem as telas de saúde que a recusa vai pular.
 - **Links:** os motivos de link (`expired`, `filled` etc., `linkStatus.ts`) podem ganhar o motivo `privacy_pending` se o aviso ainda não estiver publicado.
-- **Numeração de migrações:** os arquivos vão até `0055` e há **dois `0053`** (o dele e o meu); o histórico interno do Lovable usa outra contagem. Próximas migrações: `0056` em diante. Conferir o nome antes de criar.
+- **Numeração de migrações:** os arquivos vão até `0055` e há **dois `0053`** (o dele e o meu); o histórico interno do Lovable usa outra contagem. Próximas migrações: `0057` em diante. Conferir o nome antes de criar.
 - **Créditos do Lovable:** perto de 1. Cada reimplantação custa de 0,5 a 1,5.
 
 ## 1. O que o documento pede (7 peças)
@@ -58,7 +65,7 @@ Regras de comportamento que o documento fixa: aceite nunca pré-marcado; **recus
 
 **Fase 1b: Aviso de Privacidade publicado** (front, sem função, sem migração nova)
 - Página pública `/privacidade/pre-anamnese` (e por unidade, ex. `?unidade=`), com o texto da seção 2 do documento preenchido com `unit_privacy_settings` da unidade do prospect; leitura pública só dos campos necessários (a tabela é só do administrador: precisa de uma **função ou visão segura de leitura pública** mínima, sem expor o resto).
-- A página **não publica** (mostra "em preparação") enquanto `missingFields` não estiver vazio.
+- A página **não publica** (mostra "em preparação") enquanto faltar e-mail do encarregado, prazos **ou** razão social, CNPJ e endereço da unidade (os três últimos vêm de `units` e hoje não entram em `missingFields`).
 - Texto do documento com os pontos que dependem de decisão (decisão 9: link público do professor; decisão 6: onde publicar).
 - Risco baixo: pode ir antes das outras.
 
@@ -84,7 +91,7 @@ Regras de comportamento que o documento fixa: aceite nunca pré-marcado; **recus
 Ordem recomendada: **1b, 2, 3, 4, 5**. A Fase 1b só precisa que as unidades estejam preenchidas; a 2 depende de decisões abaixo; a 3 usa a Fase 1; a 4 depende da 2.
 
 ## 5. Implantação e custo
-- **Migrações:** Fase 1b (função de leitura pública), 2 e 4; a partir de `0056`. Eu escrevo e testo num Postgres local; você roda no SQL editor, como nas anteriores.
+- **Migrações:** Fase 1b (função de leitura pública), 2 e 4; a partir de `0057`. Eu escrevo e testo num Postgres local; você roda no SQL editor, como nas anteriores.
 - **Funções de borda a reimplantar:** `preanamnesis-public` (Fase 2) e `anamnesis-dispatch` (Fase 3), mais a função da rotina de retenção (Fase 5). **O saldo de créditos do Lovable está perto de 1**; cada reimplantação custou de 0,5 a 1,5. Convém juntar as mudanças de função de cada fase numa única reimplantação e repor créditos antes da Fase 2.
 - Publicação do site depois de cada fase.
 
