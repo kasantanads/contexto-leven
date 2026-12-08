@@ -2,6 +2,10 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-09: Lovable sincronizado (`382d687`); `preanamnesis-public` reimplantada (revogação); falta publicar o site
+- Conflito resolvido: Lovable chegou ao `382d687` e o `HealthConsentCard.tsx` existe nele. **Registro do envio ao Lovable:** `latest_commit_sha` conferido, uma mensagem pedindo só a reimplantação de `preanamnesis-public` (**0,5 crédito**); o agente reimplantou e o POST sem credenciais com token inexistente respondeu 200 `valid:false reason:invalid`. Commit automático do Lovable `c0362b0` (conferir se chega ao GitHub).
+- **Pendente:** a usuária publicar o site e testar a revogação com o aluno de teste (cartão, registrar, ocultação). Migrações: nenhuma pendente.
+
 ## 2026-12-09: conflito de sincronização Lovable x GitHub: causa e correção
 - **Causa [V]:** o commit `f04cf6f` do agente do Lovable (reimplantação de `preanamnesis-public`) **não chegou ao GitHub** (a conexão estava quebrada pela mudança de workspace). Ele só mexeu em `src/integrations/supabase/types.ts` (+31/-12: colunas `health_consent_*` em ordem alfabética e a tabela de backup `backup_function_defs_0060`). No GitHub, o mesmo arquivo tinha as minhas colunas acrescentadas à mão no fim, então os dois lados mexeram no **mesmo trecho** e o Lovable não conseguia juntar; o `HealthConsentCard.tsx` não existia no Lovable (404) e o `latest_commit_sha` ficou preso em `f04cf6f`.
 - **Correção (`main` `382d687`):** apliquei no `main` exatamente a mudança do `f04cf6f` (mesmo +31/-12), de modo que os dois lados ficam idênticos nesse trecho. Só tipos; 1018 testes e `tsc` limpos. Estado ao registrar: Lovable com `agentFinished: false` (processando). **Nada enviado ao Lovable.** Se a tela do Lovable ainda mostrar conflito, escolher a versão do GitHub é seguro (a única mudança só do Lovable está agora no GitHub).
