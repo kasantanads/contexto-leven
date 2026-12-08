@@ -2,6 +2,9 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-09: migração `0061` aplicada e conferida; `main` em `69c0f45`; falta reimplantar `preanamnesis-public` e publicar o site
+- Conferido no banco: tabela `health_consent_events` com RLS e 1 política, trigger de só acréscimo, as 2 funções; `student_health_consent` devolve `legacy` para um aluno existente. Lovable ainda no commit `f04cf6f` (sem sincronizar o `69c0f45`); projeto `ready` no workspace do Fernando. **Nada enviado ao Lovable ainda** (esperar a sincronização para não reimplantar código antigo).
+
 ## 2026-12-09: LGPD etapa 4 (revogação) implementada no ramo `feat/lgpd-revogacao` (NÃO mesclado, NÃO aplicado)
 - **Padrão provisório adotado (vetável):** revogar **oculta** o dado de saúde, não apaga (decisão 3 do plano; a exclusão depende do DPO). Texto do roteiro de revogação do documento da usuária (revisão jurídica pendente).
 - **Feito (1018 testes, `tsc` limpo):** migração `0061_revogacao_consentimento_saude.sql` (tabela `health_consent_events` só de acréscimo, `student_health_consent`, `register_health_consent_revocation`), **testada num Postgres local** (estados given/legacy/refused/none, revogar, segunda revogação e recusa bloqueadas, outro tenant, canal inválido, trigger de só acréscimo, reativação por nova pré-anamnese com consentimento, legado continua revogado depois de revisão da equipe; o teste achou dois bugs que corrigi: alias reservado e política não idempotente). Código: cartão na ficha com roteiro, redação `redactHealth`/`redactVersion`, e ocultação no resumo, na ficha (somente leitura), no PDF, nas regras de alerta, no cross-sell, no resumo de IA, na tela da aula teste e na visão pública do professor (`preanamnesis-public`).
