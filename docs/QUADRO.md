@@ -40,3 +40,18 @@ Atualizado em 23/10/2026. **Antes de enviar algo ao Lovable, conferir `list_edit
 | 20 | Gerar nova chave do EVO (a primeira foi colada no chat) | a fazer | |
 | 21 | Publicar os documentos no GitHub (commit e push das alterações locais) | a fazer | docs 02 a 06, DIARIO, QUADRO, `evo-mcp` (máscara), `docs/n8n`, rascunhos `lovable-msg-*` |
 | 22 | Segunda pessoa aceitar o convite do GitHub e configurar o próprio `evo-mcp/.env` | a fazer | Combinar quem edita o Lovable e quando |
+
+## LGPD da pré-anamnese (plano em `docs/13-lgpd-consentimento-saude-plano.md`; divisão PROPOSTA em 08/12/2026, confirmar com as duas pessoas)
+Regras do trabalho em dupla: **um dono por tarefa**; ramo próprio por tarefa (`feat/lgpd-...`); **faixa de migrações separada** para não repetir número (Fernando `0057` a `0059`, Kasan `0060` a `0064`; o `0053` já existe duas vezes); **uma reimplantação de função de cada vez**, avisando no diário antes (créditos do Lovable perto de 1); `CHANGELOG.md` no mesmo commit e fusão com `git merge origin/main` antes de enviar (o arquivo é o que mais conflita).
+
+| # | Tarefa | Dono (proposto) | Status | Notas |
+|---|---|---|---|---|
+| 23 | **1a** Dados de privacidade e da empresa por unidade (`unit_privacy_settings`, `units.legal_name/cnpj`) | Fernando | feito | PRs #27 a #29, migrações 0055 e 0056 aplicadas; **falta preencher as 4 unidades** (hoje vazias) |
+| 24 | **1b** Página pública do Aviso de Privacidade (lê `units` + `unit_privacy_settings`; só publica com e-mail do DPO, prazos, razão social, CNPJ e endereço) | Fernando | a fazer | Precisa de leitura pública mínima (função ou visão segura); decisão 6 (onde publicar) |
+| 25 | **2** Consentimento de saúde no formulário (tela antes do PAR-Q, aceite/recusa, menor de 18, colunas novas, 3 RPCs de envio + **as duas funções do AP-08**, `preanamnesisV2.ts`, IA e cartão do professor) | Kasan (+ Claude) | aguardando decisão | Decisões 1 a 3 (PAR-Q na recusa, aceite geral, revogação). Reimplanta `preanamnesis-public` |
+| 26 | Link público do professor (modo teste, **ligado em produção**): limitar o que mostra (sem saúde) ou desligar | Fernando (autor dos PRs #25/#26) | aguardando decisão | Decisão 9; mexe em `trialLinkView.ts` e `preanamnesis-public`: combinar a ordem com a tarefa 25 |
+| 27 | **3** Mensagens de WhatsApp: convite novo com `{{link_aviso}}` e "8 a 10 minutos"; confirmação depois do envio | Fernando | a fazer | Depende de 24; mexe em `anamnesis-dispatch` |
+| 28 | **4** Revogação do consentimento (eventos, ficha, efeito no resumo, no link e na IA) | Kasan (+ Claude) | a fazer | Depende de 25 e da decisão 3 |
+| 29 | **5** Retenção (rotina agendada, **só relatório** no início; eliminar só com decisão registrada) | a definir | a fazer | Depende dos prazos preenchidos e da decisão 4 |
+| 30 | Revisão jurídica dos textos (DPO/advogado) | a usuária | a fazer | Antes de publicar qualquer texto do aviso e do consentimento |
+

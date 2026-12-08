@@ -2,6 +2,9 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-08: LGPD em conjunto com o Fernando: divisão proposta no `docs/QUADRO.md` (tarefas 23 a 30)
+- **Pedido da usuária:** mexer no LGPD junto com o colega. **Proposta (a confirmar):** Fernando fica com o aviso publicado (1b), o link público do professor e as mensagens (3); Kasan (+ Claude) com o consentimento de saúde (2) e a revogação (4); retenção (5) a definir. Faixas de migração: Fernando 0057 a 0059, Kasan 0060 a 0064. **Nada implementado nesta rodada.** Pendente: a usuária confirmar a divisão com o Fernando e responder as decisões 1 a 3.
+
 ## 2026-12-08: último commit do `main` (`410d53c`, PRs #28 e #29 do Fernando) analisado; plano atualizado
 - **Mudanças [V]:** razão social, CNPJ e endereço agora são do cadastro da unidade (`units.legal_name`, `units.cnpj`, migração `0056` aplicada); o card Privacidade ficou com encarregado (só o e-mail é obrigatório), canal de revogação (vazio = e-mail do encarregado), operador de WhatsApp (opcional) e dois prazos; `missingFields` exige e-mail do encarregado e os dois prazos. **Lacuna:** a checagem não inclui razão social, CNPJ e endereço, que o aviso precisa. **Banco:** 4 unidades, nenhuma preenchida. Próxima migração: `0057`. Plano em `docs/13-...` seção 0 e Fase 1b atualizados. Nada implementado.
 
