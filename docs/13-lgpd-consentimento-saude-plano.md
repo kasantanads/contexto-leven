@@ -1,6 +1,20 @@
 # Plano: Aviso de Privacidade, consentimento de saúde e mensagens da pré-anamnese (LGPD)
 
-Estado: **plano de 07/12/2026, NADA implementado.** Fonte: documento "Leven - Textos Base - Pré-Anamnese LGPD" da usuária (cópia em `docs/13-anexo-textos-base-lgpd.md`) e leitura do `main` do app (`6c4b5ee`). Sem dados pessoais. **Os textos jurídicos precisam de revisão do encarregado (DPO) ou de advogado antes de publicar; eu implemento o que está no documento, não valido o conteúdo legal.**
+Estado: **plano de 07/12/2026, ajustado em 08/12/2026 depois de analisar o `main` do app (`f6e4397`).** Da parte do plano, só a **Fase 1a** foi implementada, por Fernando Moraes (veja a seção 0). Fonte: documento "Leven - Textos Base - Pré-Anamnese LGPD" da usuária (cópia em `docs/13-anexo-textos-base-lgpd.md`) e leitura do `main` do app (`6c4b5ee`). Sem dados pessoais. **Os textos jurídicos precisam de revisão do encarregado (DPO) ou de advogado antes de publicar; eu implemento o que está no documento, não valido o conteúdo legal.**
+
+## 0. Atualização de 08/12/2026: o que o código já tem e o que isso muda [V, `main` `f6e4397`, banco conferido em leitura]
+**Já feito pelo Fernando (PR #27, migração `0055_unit_privacy_settings.sql`, aplicada no banco):**
+- Tabela `unit_privacy_settings` **por unidade** (não por rede, como eu havia proposto): razão social, CNPJ (numérico ou alfanumérico, com validação), endereço, encarregado (nome, e-mail, telefone), canal de revogação, fornecedor de WhatsApp, prazo de guarda do aluno (meses) e do lead (dias). Tela em **Unidades → Editar → Privacidade (LGPD)**, só administrador. `src/lib/unitPrivacy.ts` já tem `missingFields` (o que falta preencher). **Hoje nenhuma unidade tem dados** (0 linhas) e nada disso chega ao aluno.
+- Isso cobre o item 7 do documento (checklist) e a decisão 5 (campos e prazos): **a Fase 1 do plano passa a ser só a página pública do aviso e o uso desses campos** (Fase 1b), usando a tabela dele, sem criar outra. A chave de unidade da aula teste é a unidade do prospect/da aula.
+
+**Alterações de 02/12 que mudam o plano:**
+- **Link único com visão do professor (PR #25, migrações 0053/0054) e conversa presencial pelo link (PR #26):** depois que o prospect preenche, o **mesmo link** abre, sem login, o resumo com alertas de saúde (PAR-Q, dor, lesão, medicamento) e o roteiro presencial, e permite salvar a conversa (`save_presential_anamnesis_by_link`). Vale 30 dias depois da aula. **O banco mostra que o interruptor `trial_public_link_mode` está LIGADO** em pelo menos um tenant, ou seja, isso está em uso. **Impacto direto na LGPD:** o aviso do documento promete acesso só do professor responsável e da coordenação, mas esse link dá acesso a quem o tiver, e o dono do link é o próprio prospect. Precisa de decisão antes de publicar o aviso (decisão 9).
+- **A regra do AP-08 existe em duas funções de banco** (`save_presential_anamnesis` e `save_presential_anamnesis_by_link`, esta já com as regras 0049 a 0052). **Qualquer mudança do AP-08 (por exemplo, a recusa de saúde) precisa ser aplicada nas duas.** O resumo do link (`trialLinkView.ts`/`publicAnswers`) também precisa respeitar recusa e revogação.
+- **Construtor de formulários (etapas 1 a 5, PRs #20 a #24):** ainda **não é usado pelo aluno**; o formulário público continua sendo o `preanamnesisV2.ts`. Por isso o consentimento de saúde entra no formulário atual; a paleta do construtor já tem o campo "Aceite" (grupo "Termos e consentimento") para uso futuro, e o bloco "Resumo por IA" tem "marcações que a IA pode ler" (saúde, lesão, medicamento): **a IA do construtor também deverá respeitar recusa e revogação**.
+- **Meu bloco de saúde e o AP-08 (0049 a 0052)** não mudam o consentimento (continua a caixa única da 1ª tela), mas definem as telas de saúde que a recusa vai pular.
+- **Links:** os motivos de link (`expired`, `filled` etc., `linkStatus.ts`) podem ganhar o motivo `privacy_pending` se o aviso ainda não estiver publicado.
+- **Numeração de migrações:** os arquivos vão até `0055` e há **dois `0053`** (o dele e o meu); o histórico interno do Lovable usa outra contagem. Próximas migrações: `0056` em diante. Conferir o nome antes de criar.
+- **Créditos do Lovable:** perto de 1. Cada reimplantação custa de 0,5 a 1,5.
 
 ## 1. O que o documento pede (7 peças)
 | # | Peça | Onde entra |
@@ -33,21 +47,24 @@ Regras de comportamento que o documento fixa: aceite nunca pré-marcado; **recus
 | IA e dado de saúde | A IA só recebe campos de saúde com consentimento "dado"; com recusa ou revogação, saem | Reuso da regra de gate já existente |
 | Respostas antigas | Contam como consentimento dado pelo texto antigo (`legado`); nada muda nelas | Sem reescrever dados |
 | Aviso de Privacidade | Página pública `/privacidade/pre-anamnese`, texto fixo do documento e **campos preenchidos em Configurações** | A página **não publica** enquanto houver [colchete] vazio |
-| Dados da empresa | Nova área em Configurações > Anamnese > "Privacidade e LGPD": razão social, CNPJ, endereço, nome do fornecedor de WhatsApp, prazos de retenção, DPO (nome, e-mail, telefone), canal de revogação, link do aviso | Substitui o checklist da seção 7 do documento |
+| Dados da empresa | **Já existem por unidade** (Unidades → Editar → Privacidade): razão social, CNPJ, endereço, DPO, canal de revogação, fornecedor de WhatsApp e prazos | Falta preencher; a página do aviso usa a unidade do prospect |
 | Mensagem 1 | Novo texto padrão do convite do prospect (8 a 10 minutos + link do aviso + link do formulário), nova variável `{{link_aviso}}` | O modelo editável continua valendo |
 | Mensagem 4 | Novo tipo "Confirmação" (prospect e aluno), variáveis `{{data}}`, `{{horario}}`, `{{unidade}}`, enviada depois do envio do formulário | Exige mudar o disparo (ver Fase 3) |
 | Revogação | Registro na ficha (data, canal, quem registrou); efeito: o dado de saúde some das telas e da IA; roteiro do documento exibido para a recepção | **Decisão:** revogar também apaga o dado, ou só oculta? (obrigações de guarda, ex. PAR-Q) |
 | Retenção | Rotina diária: **modo relatório primeiro** (lista o que seria eliminado, sem apagar), depois eliminação/anonimização após OK | Prazos dependem da decisão da usuária |
 
 ## 4. Fases (cada uma com ramo, testes, revisão e OK antes de mesclar)
-**Fase 1: Aviso de Privacidade e dados da empresa** (front + 1 migração, sem função)
-- Tabela de configuração por rede (razão social, CNPJ, endereço, fornecedor de WhatsApp, DPO, prazos, canal de revogação, versão do aviso) com RLS (só administrador grava).
-- Tela em Configurações > Anamnese (novo cartão "Privacidade e LGPD") com checklist do que falta e prévia.
-- Página pública `/privacidade/pre-anamnese` com o texto da seção 2 do documento, preenchida pelos campos; some se faltar campo obrigatório.
-- Entregável de risco zero: pode ir antes das outras.
+**Fase 1a: dados de privacidade por unidade: FEITA pelo Fernando (PR #27, migração 0055 aplicada).** Falta **preencher os dados** (hoje 0 unidades preenchidas) e informar prazos.
+
+**Fase 1b: Aviso de Privacidade publicado** (front, sem função, sem migração nova)
+- Página pública `/privacidade/pre-anamnese` (e por unidade, ex. `?unidade=`), com o texto da seção 2 do documento preenchido com `unit_privacy_settings` da unidade do prospect; leitura pública só dos campos necessários (a tabela é só do administrador: precisa de uma **função ou visão segura de leitura pública** mínima, sem expor o resto).
+- A página **não publica** (mostra "em preparação") enquanto `missingFields` não estiver vazio.
+- Texto do documento com os pontos que dependem de decisão (decisão 9: link público do professor; decisão 6: onde publicar).
+- Risco baixo: pode ir antes das outras.
 
 **Fase 2: Consentimento de saúde no formulário** (front + migração + reimplantação de `preanamnesis-public`)
 - Regra compartilhada (`preanamnesisV2.ts`): nova tela `consent_saude` antes do PAR-Q, campo de decisão (`autorizo`/`recuso`), texto de menor de 18, telas de saúde condicionadas ao consentimento, `sanitize` remove respostas de saúde na recusa, `derive` devolve o estado.
+- **Aplicar a mudança do AP-08 nas duas funções de banco** (`save_presential_anamnesis` e `save_presential_anamnesis_by_link`) e fazer o resumo do link público (`publicAnswers`) respeitar recusa.
 - Banco: colunas novas em `student_anamnesis_versions` (`health_consent_status`, `health_consent_at`, `health_consent_text_version`, `health_consent_by`); as três RPCs de envio e a de correção passam a gravar e a aceitar recusa (mesmo padrão de reescrita por definição viva da migração 0049); as respostas antigas valem como `legado`.
 - Primeira tela: aceite amplo vira ciência do aviso (depende da decisão jurídica); nova versão de texto `lgpd/modelo-2026-12`.
 - Cartão do professor: indicador "dado de saúde não informado" quando houver recusa; o AP-08 explica "aluno optou por não informar dados de saúde: conduzir de forma conservadora" e não pede confirmações.
@@ -57,17 +74,17 @@ Regras de comportamento que o documento fixa: aceite nunca pré-marcado; **recus
 - Novos textos padrão (convite com aviso, 8 a 10 minutos) e variável `{{link_aviso}}` (vem da Fase 1); validação do editor aceita a variável.
 - Tipo "Confirmação": enviada depois do envio do formulário (rotina de disparo detecta formulário preenchido sem confirmação enviada); só em modo teste como o resto do disparo, até a usuária liberar.
 
-**Fase 4: Revogação** (front + migração)
+**Fase 4: Revogação** (front + migração; também apaga o dado de saúde do resumo do link público e da IA do construtor)
 - Tabela de eventos de consentimento (append-only: concedido, recusado, revogado; data, canal, responsável); cartão "Consentimento de saúde" na ficha; botão "Registrar revogação" (perfis a definir) com o roteiro do documento; efeito de ocultar dado e retirar da IA; eliminação imediata só se a usuária decidir.
 
 **Fase 5: Retenção** (função agendada)
 - Rotina diária **só relatório** até haver OK; depois eliminação/anonimização do dado de saúde de prospect que não se matriculou, e de aluno após o prazo pós-contrato (precisa de definição de "fim do contrato", hoje vindo do EVO).
 - Destrutiva: exige decisão registrada em `docs/05-decisoes.md` e backup antes.
 
-Ordem recomendada: **1, 2, 3, 4, 5**. A Fase 1 não depende de nada; a 2 depende de decisões abaixo; a 3 usa a Fase 1; a 4 depende da 2.
+Ordem recomendada: **1b, 2, 3, 4, 5**. A Fase 1b só precisa que as unidades estejam preenchidas; a 2 depende de decisões abaixo; a 3 usa a Fase 1; a 4 depende da 2.
 
 ## 5. Implantação e custo
-- **Migrações:** Fases 1, 2 e 4 (uma cada). Eu escrevo e testo num Postgres local; você roda no SQL editor, como nas anteriores.
+- **Migrações:** Fase 1b (função de leitura pública), 2 e 4; a partir de `0056`. Eu escrevo e testo num Postgres local; você roda no SQL editor, como nas anteriores.
 - **Funções de borda a reimplantar:** `preanamnesis-public` (Fase 2) e `anamnesis-dispatch` (Fase 3), mais a função da rotina de retenção (Fase 5). **O saldo de créditos do Lovable está perto de 1**; cada reimplantação custou de 0,5 a 1,5. Convém juntar as mudanças de função de cada fase numa única reimplantação e repor créditos antes da Fase 2.
 - Publicação do site depois de cada fase.
 
@@ -84,10 +101,12 @@ Ordem recomendada: **1, 2, 3, 4, 5**. A Fase 1 não depende de nada; a 2 depende
 2. **Aceite geral da 1ª tela:** vira só ciência do aviso (recomendado, conforme o documento) ou continua com aceite?
 3. **Revogação:** só oculta o dado de saúde (recomendado até haver orientação do DPO) ou também elimina?
 4. **Prazos de retenção:** aluno (sugestão do documento: 5 anos) e prospect (30 a 60 dias).
-5. **Dados da empresa e do DPO** (razão social, CNPJ, endereço, nome, e-mail e telefone do encarregado, canal de revogação) e **o fornecedor de WhatsApp** (hoje o disparo usa a Evolution API em instância própria: informar esse nome no aviso?).
+5. **Valores dos dados de privacidade** (a tela já existe; falta preencher: razão social, CNPJ, endereço, DPO, canal de revogação) e **o fornecedor de WhatsApp** (o disparo usa a Evolution API em instância própria: informar esse nome no aviso?).
 6. **Onde publicar o aviso:** página do próprio sistema (recomendado) ou site da Leven.
 7. **Menor de 18:** vale o texto do responsável a partir de 18 anos incompletos em todo o formulário, inclusive membros?
 8. **Mensagem de confirmação:** só para prospect (como no documento) ou também para aluno?
+9. **Link público com visão do professor (modo teste, ligado hoje):** continua ligado? O aviso diz que só o professor e a coordenação acessam; esse link dá acesso a quem o tiver (o prospect). Opções: desligar até haver login/identificação, manter e ajustar o texto do aviso, ou limitar o que o link mostra (sem saúde). Recomendo **limitar o que o link mostra** e revisar com o DPO.
+10. **Preencher os dados de privacidade das unidades** (quem preenche e quando): sem eles a Fase 1b não publica.
 
 ## 8. Como será testado
 Testes automáticos de regra (recusa pula as telas de saúde; `sanitize` remove respostas; menor de 18; respostas antigas como `legado`), de tela (aceite e recusa excludentes e nunca pré-marcados) e de mensagem (variáveis); migrações testadas num Postgres local; no fim, roteiro manual com o aluno de teste: aceitar, recusar, menor de idade, revogar.

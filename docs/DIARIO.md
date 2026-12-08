@@ -2,6 +2,9 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-08: plano LGPD ajustado depois de analisar o `main` (`f6e4397`)
+- **Achados [V]:** (1) o Fernando já fez a **Fase 1a** (PR #27, migração `0055_unit_privacy_settings`, aplicada): dados de privacidade **por unidade** (não por rede), 0 unidades preenchidas; (2) o **link público com visão e conversa do professor (PRs #25 e #26, 02/12) está LIGADO** (`tenants.trial_public_link_mode` verdadeiro em ao menos um tenant), o que conflita com a promessa do aviso de acesso só do professor e da coordenação; (3) a regra do AP-08 vive em **duas** funções de banco (`save_presential_anamnesis` e `_by_link`, ambas com as regras 0049 a 0052); (4) o construtor de formulários ainda não é usado pelo aluno; (5) numeração: arquivos até `0055`, dois `0053`, próxima `0056`. Plano em `docs/13-...` seção 0, fases e decisões 9 e 10 atualizadas. Nada implementado nesta rodada.
+
 ## 2026-12-08: plano do Aviso de Privacidade, consentimento de saúde e mensagens (LGPD): `docs/13-lgpd-consentimento-saude-plano.md`
 - **Pedido da usuária:** montar o plano para implementar o documento "Textos Base - Pré-Anamnese LGPD" (convite por WhatsApp, aviso de privacidade, tela de consentimento de saúde com aceite e recusa, confirmação, revogação, texto do responsável, checklist). **Nada implementado.** Cópia dos textos em `docs/13-anexo-textos-base-lgpd.md`. Plano em 5 fases (aviso e dados da empresa; consentimento de saúde no formulário; mensagens; revogação; retenção) e 8 decisões pendentes. **Os textos jurídicos precisam de revisão do DPO/advogado antes de publicar.** Saldo de créditos do Lovable perto de 1: juntar reimplantações.
 
