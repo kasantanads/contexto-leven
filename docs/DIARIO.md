@@ -2,6 +2,11 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-08: LGPD etapa 2 (consentimento de saúde) implementada no ramo `feat/lgpd-consentimento-saude` (NÃO mesclado, NÃO aplicado)
+- **Padrões provisórios adotados (a usuária disse "segue"; vetáveis):** (1) a recusa pula as telas de saúde **menos o PAR-Q**; (2) a caixa da 1ª tela vira **ciência** (não consentimento de saúde); (3) revogação fica para a etapa 4 (só oculta). Textos do documento da usuária; **revisão jurídica pendente**.
+- **Feito (996 testes, `tsc` limpo):** regras em `preanamnesisV2.ts` (campo `LGPD-S`, tela `csaude`, `healthAllowed`, alerta `health_refused`, `derive` com estado/versão/quem consentiu), tela do aluno (caixas quadradas excludentes, texto do responsável, canal de revogação da unidade, link do aviso só com https), AP-08 na recusa, resumo/IA/link do professor via alerta, `preanamnesis-public` devolve `privacy` (canal de revogação; `notice_url` nulo até a etapa 1b), migração `0060_consentimento_saude.sql` testada num Postgres local (idempotente). **A regra do AP-08 nas duas funções de banco não precisou mudar** (sem respostas de saúde não há tema a confirmar).
+- **Para publicar (ordem):** (1) aplicar a `0060` (compatível com o site antigo), (2) mesclar, (3) reimplantar `preanamnesis-public` (créditos do Lovable perto de 1) e (4) publicar o site logo em seguida. Fernando mexe em `preanamnesis-public` na tarefa 26/24: combinar a ordem antes de reimplantar.
+
 ## 2026-12-08: LGPD em conjunto com o Fernando: divisão proposta no `docs/QUADRO.md` (tarefas 23 a 30)
 - **Pedido da usuária:** mexer no LGPD junto com o colega. **Proposta (a confirmar):** Fernando fica com o aviso publicado (1b), o link público do professor e as mensagens (3); Kasan (+ Claude) com o consentimento de saúde (2) e a revogação (4); retenção (5) a definir. Faixas de migração: Fernando 0057 a 0059, Kasan 0060 a 0064. **Nada implementado nesta rodada.** Pendente: a usuária confirmar a divisão com o Fernando e responder as decisões 1 a 3.
 
