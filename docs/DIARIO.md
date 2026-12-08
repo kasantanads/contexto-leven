@@ -2,6 +2,12 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-09: LGPD etapa 4 (revogação) implementada no ramo `feat/lgpd-revogacao` (NÃO mesclado, NÃO aplicado)
+- **Padrão provisório adotado (vetável):** revogar **oculta** o dado de saúde, não apaga (decisão 3 do plano; a exclusão depende do DPO). Texto do roteiro de revogação do documento da usuária (revisão jurídica pendente).
+- **Feito (1018 testes, `tsc` limpo):** migração `0061_revogacao_consentimento_saude.sql` (tabela `health_consent_events` só de acréscimo, `student_health_consent`, `register_health_consent_revocation`), **testada num Postgres local** (estados given/legacy/refused/none, revogar, segunda revogação e recusa bloqueadas, outro tenant, canal inválido, trigger de só acréscimo, reativação por nova pré-anamnese com consentimento, legado continua revogado depois de revisão da equipe; o teste achou dois bugs que corrigi: alias reservado e política não idempotente). Código: cartão na ficha com roteiro, redação `redactHealth`/`redactVersion`, e ocultação no resumo, na ficha (somente leitura), no PDF, nas regras de alerta, no cross-sell, no resumo de IA, na tela da aula teste e na visão pública do professor (`preanamnesis-public`).
+- **Para publicar (ordem):** (1) aplicar a `0061`, (2) mesclar, (3) reimplantar `preanamnesis-public` (visão do professor; combinar com o Fernando), (4) publicar o site. Sem a migração a ficha não carrega o estado e nada é ocultado.
+- **Limites conhecidos:** o diálogo antigo `StudentAnamnesisDialog` não é usado em nenhuma tela e não foi alterado; relatórios que leiam as tabelas de saúde direto no banco (fora do app) não são cobertos; a **eliminação** do dado (em vez de ocultar) e a retenção continuam para a etapa 5.
+
 ## 2026-12-08: projeto movido para o workspace do Fernando; `preanamnesis-public` reimplantada (LGPD etapa 2); falta publicar o site
 - O projeto passou para o workspace `JiHRXyDwLpTekbglWFRm` (o do Fernando; o anterior era `726de0141629ec647725`, "Data Flow"). **Registro do envio ao Lovable:** `last_edited_at` 01:32 UTC e commit `f24ba66` sincronizado; uma mensagem pedindo só a reimplantação de `preanamnesis-public` (**0,5 crédito**); o agente reimplantou e o POST sem credenciais com token inexistente respondeu 200 `valid:false reason:invalid`. Commit automático do Lovable `f04cf6f` no `main`.
 - **Pendente:** a usuária publicar o site e testar (tela de consentimento: aceitar, recusar, menor de 18; indicador "Dado de saúde não informado" no professor; envio completo). Migrações: nenhuma pendente.

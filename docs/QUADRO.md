@@ -51,7 +51,7 @@ Regras do trabalho em dupla: **um dono por tarefa**; ramo próprio por tarefa (`
 | 25 | **2** Consentimento de saúde no formulário (tela antes do PAR-Q, aceite/recusa, menor de 18, colunas novas, 3 RPCs de envio + **as duas funções do AP-08**, `preanamnesisV2.ts`, IA e cartão do professor) | Kasan (+ Claude) | em andamento: código pronto no ramo `feat/lgpd-consentimento-saude`, migração `0060`, **não mesclado** | Decisões 1 a 3 (PAR-Q na recusa, aceite geral, revogação). Reimplanta `preanamnesis-public` |
 | 26 | Link público do professor (modo teste, **ligado em produção**): limitar o que mostra (sem saúde) ou desligar | Fernando (autor dos PRs #25/#26) | aguardando decisão | Decisão 9; mexe em `trialLinkView.ts` e `preanamnesis-public`: combinar a ordem com a tarefa 25 |
 | 27 | **3** Mensagens de WhatsApp: convite novo com `{{link_aviso}}` e "8 a 10 minutos"; confirmação depois do envio | Fernando | a fazer | Depende de 24; mexe em `anamnesis-dispatch` |
-| 28 | **4** Revogação do consentimento (eventos, ficha, efeito no resumo, no link e na IA) | Kasan (+ Claude) | a fazer | Depende de 25 e da decisão 3 |
+| 28 | **4** Revogação do consentimento (eventos, ficha, efeito no resumo, no link e na IA) | Kasan (+ Claude) | em andamento: código pronto no ramo `feat/lgpd-revogacao`, migração `0061`, **não mesclado** | Decisão 3 adotada provisoriamente (só oculta). Reimplanta `preanamnesis-public` (visão do professor) |
 | 29 | **5** Retenção (rotina agendada, **só relatório** no início; eliminar só com decisão registrada) | a definir | a fazer | Depende dos prazos preenchidos e da decisão 4 |
 | 30 | Revisão jurídica dos textos (DPO/advogado) | a usuária | a fazer | Antes de publicar qualquer texto do aviso e do consentimento |
 
