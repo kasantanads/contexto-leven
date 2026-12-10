@@ -2,6 +2,9 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-10: análise do LGPD no `main` (`20ecb12`); quadro atualizado
+- **Sem código novo de LGPD desde 08/12.** O que mudou no repositório: webhooks de aula teste (#33/#34), EVO com duplo fator e token fora do navegador (#31, #36, #37), Agenda (#35); migrações 0062 a 0066 (todas do Fernando). **Achados:** o webhook compartilha dados pessoais de prospects com sistema externo (precisa constar no aviso e ter base legal); numeração de migração: próxima `0067`; o projeto sumiu do meu acesso ao Lovable (404 em `get_project` e `query_database`, após a reconexão do GitHub de 10/12), então **não conferi o banco** (unidades preenchidas, consentimentos gravados, modo do link público). Quadro (`QUADRO.md`) e plano (`docs/13`, seção 0.1) atualizados.
+
 ## 2026-12-09: Lovable sincronizado (`382d687`); `preanamnesis-public` reimplantada (revogação); falta publicar o site
 - Conflito resolvido: Lovable chegou ao `382d687` e o `HealthConsentCard.tsx` existe nele. **Registro do envio ao Lovable:** `latest_commit_sha` conferido, uma mensagem pedindo só a reimplantação de `preanamnesis-public` (**0,5 crédito**); o agente reimplantou e o POST sem credenciais com token inexistente respondeu 200 `valid:false reason:invalid`. Commit automático do Lovable `c0362b0` (conferir se chega ao GitHub).
 - **Pendente:** a usuária publicar o site e testar a revogação com o aluno de teste (cartão, registrar, ocultação). Migrações: nenhuma pendente.

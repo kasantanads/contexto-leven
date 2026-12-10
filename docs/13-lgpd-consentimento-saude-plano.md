@@ -1,6 +1,6 @@
 # Plano: Aviso de Privacidade, consentimento de saúde e mensagens da pré-anamnese (LGPD)
 
-Estado: **plano de 07/12/2026, ajustado em 08/12/2026 depois de analisar o `main` do app (`410d53c`).** Da parte do plano, só a **Fase 1a** foi implementada, por Fernando Moraes (veja a seção 0). Fonte: documento "Leven - Textos Base - Pré-Anamnese LGPD" da usuária (cópia em `docs/13-anexo-textos-base-lgpd.md`) e leitura do `main` do app (`6c4b5ee`). Sem dados pessoais. **Os textos jurídicos precisam de revisão do encarregado (DPO) ou de advogado antes de publicar; eu implemento o que está no documento, não valido o conteúdo legal.**
+Estado: **plano de 07/12/2026; etapas 1a, 2 e 4 entregues até 08/12/2026; análise de 10/12/2026 no `main` `20ecb12` (nenhum código novo de LGPD desde 08/12; ver a seção 0.1).** Da parte do plano, só a **Fase 1a** foi implementada, por Fernando Moraes (veja a seção 0). Fonte: documento "Leven - Textos Base - Pré-Anamnese LGPD" da usuária (cópia em `docs/13-anexo-textos-base-lgpd.md`) e leitura do `main` do app (`6c4b5ee`). Sem dados pessoais. **Os textos jurídicos precisam de revisão do encarregado (DPO) ou de advogado antes de publicar; eu implemento o que está no documento, não valido o conteúdo legal.**
 
 ## 0. Atualização de 08/12/2026: o que o código já tem e o que isso muda [V, `main` `f6e4397`, banco conferido em leitura]
 **Já feito pelo Fernando (PR #27, migração `0055_unit_privacy_settings.sql`, aplicada no banco):**
@@ -22,6 +22,11 @@ Estado: **plano de 07/12/2026, ajustado em 08/12/2026 depois de analisar o `main
 - **Links:** os motivos de link (`expired`, `filled` etc., `linkStatus.ts`) podem ganhar o motivo `privacy_pending` se o aviso ainda não estiver publicado.
 - **Numeração de migrações:** os arquivos vão até `0055` e há **dois `0053`** (o dele e o meu); o histórico interno do Lovable usa outra contagem. Próximas migrações: `0057` em diante. Conferir o nome antes de criar.
 - **Créditos do Lovable:** perto de 1. Cada reimplantação custa de 0,5 a 1,5.
+
+### 0.1 Análise de 10/12/2026 (`main` `20ecb12`, sem acesso ao banco: o projeto no Lovable respondeu 404)
+- **Entregue:** 1a (dados por unidade, Fernando), 2 (consentimento de saúde, migração 0060) e 4 (revogação que oculta, migração 0061). As funções foram reimplantadas em 08/12 (commit `382d687`).
+- **Mudou desde 08/12, sem ser LGPD, mas com efeito nela:** (1) **webhooks** (#33/#34, migrações 0064/0065) mandam a um sistema externo nome, e-mail, telefone, nascimento e IDs do EVO de cada aula teste nova (sem CPF e sem saúde): é **compartilhamento com terceiro** e contradiz a frase do aviso "não compartilhados com terceiros"; (2) EVO com duplo fator e token fora do navegador (#31, #36, #37, migrações 0062/0063/0066): segurança, sem impacto no plano; (3) migrações **0062 a 0066 já usadas**: próxima livre `0067`; (4) commits vazios de sincronização em 10/12 após **nova reconexão do GitHub**; o projeto saiu do alcance do meu acesso ao Lovable.
+- **Ainda falta:** 1b página pública do aviso; preencher as 4 unidades; 3 mensagens de WhatsApp (convite com `{{link_aviso}}`, confirmação); 5 retenção e eliminação; decisão do link público do professor (ligado em 08/12); decisão sobre o webhook; revisão jurídica; **confirmar publicação do site** e testar etapas 2 e 4 com o aluno de teste.
 
 ## 1. O que o documento pede (7 peças)
 | # | Peça | Onde entra |
