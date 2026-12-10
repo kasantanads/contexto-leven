@@ -2,6 +2,9 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-10 (noite): acesso ao Lovable restaurado (workspace "Leven"); banco conferido
+- Projeto em `3402dc924f378f1a71ab` ("Leven", pro), sincronizado no `20ecb12`. **Banco:** 4 unidades com empresa completa e prazos, **0 com e-mail do encarregado**; 1 consentimento dado, 0 recusas, 0 revogações, 44 versões v2 legado; link público do professor **ligado**; webhook ativo para `painel.academialeven.com.br` (próprio), 3 entregas. QUADRO (31, 33) e plano (0.1) corrigidos: o webhook não é terceiro.
+
 ## 2026-12-10: análise do LGPD no `main` (`20ecb12`); quadro atualizado
 - **Sem código novo de LGPD desde 08/12.** O que mudou no repositório: webhooks de aula teste (#33/#34), EVO com duplo fator e token fora do navegador (#31, #36, #37), Agenda (#35); migrações 0062 a 0066 (todas do Fernando). **Achados:** o webhook compartilha dados pessoais de prospects com sistema externo (precisa constar no aviso e ter base legal); numeração de migração: próxima `0067`; o projeto sumiu do meu acesso ao Lovable (404 em `get_project` e `query_database`, após a reconexão do GitHub de 10/12), então **não conferi o banco** (unidades preenchidas, consentimentos gravados, modo do link público). Quadro (`QUADRO.md`) e plano (`docs/13`, seção 0.1) atualizados.
 
