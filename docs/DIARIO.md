@@ -2,6 +2,12 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-14: pré-anamnese (seções 1, 3, 4, recusa), "personal" no lugar de "professor"; funções reimplantadas
+- **No `main` do app (`a9ae673`):** (1) CPF vem travado quando é do EVO (aluno ou prospect com ID do EVO e CPF válido), aberto nos demais; nome já vinha do cadastro, editável. (2) Seção 3: objetivos marcados já em ordem de prioridade (até 5, com setas); seção 4: motivações gerais, 1 a 3; prazo por objetivo deixou de ser perguntado; `PA-07` mantém o formato. (3) Texto da recusa de saúde avisa que o PAR-Q continua (decisão sobre pular o PAR-Q segue pendente com o DPO). (4) "Professor" virou "personal" só nos textos visíveis (perfil `Professor`, rotas e chaves internas não mudaram). A branch do "Copiar link" foi descartada a pedido: nada mudou na janela de link.
+- **Diagnóstico "Copiar link" (aula teste `5d3e459f…`):** `[V]` 14/12 03:55:38 UTC uma chamada `copy_link` funcionou (link gerado, anterior invalidado); o clique seguinte caiu na trava de 15 min. Cron e respostas HTTP das últimas 24 h sem erro (2 timeouts de 5 s do agendador, sem relação). `[H]` o link se perdeu no navegador.
+- **Registro do envio ao Lovable:** `latest_commit_sha` conferido em `a9ae673` (`last_edited_at` 14/12 04:41 UTC). Mensagem: reimplantar `preanamnesis-public`, `anamnesis-dispatch`, `trial-preanamnesis`, `member-preanamnesis`, `send-transactional-email`, `trial-admin`, sem editar código nem migrar. Falta publicar o site.
+- **Pendentes:** 4 prompts de IA em `ai_prompts` ainda dizem "professor"; PAR-Q na recusa (DPO).
+
 ## 2026-12-10 (noite): acesso ao Lovable restaurado (workspace "Leven"); banco conferido
 - Projeto em `3402dc924f378f1a71ab` ("Leven", pro), sincronizado no `20ecb12`. **Banco:** 4 unidades com empresa completa e prazos, **0 com e-mail do encarregado**; 1 consentimento dado, 0 recusas, 0 revogações, 44 versões v2 legado; link público do professor **ligado**; webhook ativo para `painel.academialeven.com.br` (próprio), 3 entregas. QUADRO (31, 33) e plano (0.1) corrigidos: o webhook não é terceiro.
 
