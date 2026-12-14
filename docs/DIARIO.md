@@ -2,6 +2,11 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-14 (tarde): seção 3 da pré-anamnese com novo layout; `preanamnesis-public` reimplantada de novo
+- **`main` do app em `491b2e8`:** objetivos em cartões com ícone, card "Seus objetivos prioritários" com arrastar para ordenar e remover (`ObjectivePicker`). Dados inalterados. Textos dos objetivos mantidos (o conceito mostrava rótulos curtos; não adotados).
+- **Registro do envio ao Lovable:** `latest_commit_sha` conferido em `491b2e8` (`last_edited_at` 14/12 04:51 UTC). Mensagem: reimplantar só `preanamnesis-public`, sem editar código nem migrar. Falta publicar o site.
+- **Pendente:** layout da seção 4 (motivações) no mesmo estilo (perguntado, sem resposta); apagar as branches antigas no GitHub (exclusão remota falha daqui).
+
 ## 2026-12-14: pré-anamnese (seções 1, 3, 4, recusa), "personal" no lugar de "professor"; funções reimplantadas
 - **No `main` do app (`a9ae673`):** (1) CPF vem travado quando é do EVO (aluno ou prospect com ID do EVO e CPF válido), aberto nos demais; nome já vinha do cadastro, editável. (2) Seção 3: objetivos marcados já em ordem de prioridade (até 5, com setas); seção 4: motivações gerais, 1 a 3; prazo por objetivo deixou de ser perguntado; `PA-07` mantém o formato. (3) Texto da recusa de saúde avisa que o PAR-Q continua (decisão sobre pular o PAR-Q segue pendente com o DPO). (4) "Professor" virou "personal" só nos textos visíveis (perfil `Professor`, rotas e chaves internas não mudaram). A branch do "Copiar link" foi descartada a pedido: nada mudou na janela de link.
 - **Diagnóstico "Copiar link" (aula teste `5d3e459f…`):** `[V]` 14/12 03:55:38 UTC uma chamada `copy_link` funcionou (link gerado, anterior invalidado); o clique seguinte caiu na trava de 15 min. Cron e respostas HTTP das últimas 24 h sem erro (2 timeouts de 5 s do agendador, sem relação). `[H]` o link se perdeu no navegador.
