@@ -2,6 +2,11 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-28: Mensagem 1 (convite do prospect no WhatsApp com aviso de privacidade) no `main` do app (`0f22d6d`)
+- **Entregue [V, `main` de `f19c0ff` para `0f22d6d`, avanço direto, 7 arquivos]:** texto padrão do convite do prospect = Mensagem 1 do documento de LGPD (8 a 10 minutos, aviso de uso dos dados, link do aviso e do formulário); nova variável `{{link_aviso}}` no editor de modelos; `noticeLink` lê `unit_privacy_settings.notice_url` da unidade (só https); sem ele o texto leva "[link do aviso de privacidade em preparação]" e o envio segue em modo teste (decisão da usuária); mensagem de teste do painel usa o marcador sem endereço. 1073 testes, `tsc` limpo, sem migração. Modelos já editados no painel não mudam.
+- **Não feito:** `anamnesis-dispatch` NÃO reimplantada (usuária pediu para não acionar a Lovable agora); sem o redeploy o disparo ainda manda o convite antigo. Site ainda a publicar. Página do aviso (1b) e `notice_url` seguem pendentes (Fernando).
+- **Consulta à Lovable [V, só leitura]:** `latest_commit_sha` `f19c0ff`, `last_edited_at` 14/12 23:44 UTC, agente parado, nenhuma mensagem enviada.
+
 ## 2026-12-14 (tarde): seção 3 da pré-anamnese com novo layout; `preanamnesis-public` reimplantada de novo
 - **`main` do app em `491b2e8`:** objetivos em cartões com ícone, card "Seus objetivos prioritários" com arrastar para ordenar e remover (`ObjectivePicker`). Dados inalterados. Textos dos objetivos mantidos (o conceito mostrava rótulos curtos; não adotados).
 - **Registro do envio ao Lovable:** `latest_commit_sha` conferido em `491b2e8` (`last_edited_at` 14/12 04:51 UTC). Mensagem: reimplantar só `preanamnesis-public`, sem editar código nem migrar. Falta publicar o site.
