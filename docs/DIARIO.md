@@ -2,6 +2,12 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-28 (noite): migração 0068 aplicada (anon sem execução nas funções de acesso à anamnese)
+- **Pedido (autorização "corrige"):** `latest_commit_sha` conferido = `c4dbf30` antes do envio. Lovable aplicou o SQL sem mudanças (0,5 crédito); registro como `0049_revoga_anon_funcoes_saude.sql`, idêntico à `0068`; commit `1b152fb`.
+- **Conferido por mim no banco [V]:** `anon` não executa `log_health_access` nem `teacher_can_access_student`; `authenticated` executa as duas.
+- **Também no `main`:** aviso de privacidade sem o título "Leven · nome da unidade" (`c4dbf30`). Falta publicar o site.
+- **Repositório:** migrações duplicadas com numeração da ferramenta (`0048`=`0067`, `0049`=`0068`); não rodar as duas séries.
+
 ## 2026-12-28 (noite): migração 0067 APLICADA pela Lovable
 - **Pedido (autorização "pelo agent"):** `latest_commit_sha` conferido = `4b9d6f6` (inclui a `0067`). Lovable aplicou o SQL sem mudanças (1,8 crédito) e fez o commit `6a8fc35` (registro da migração como `0048_acesso_anamnese_por_personal.sql`, idêntico byte a byte à `0067`, tipos gerados e CHANGELOG).
 - **Conferido por mim no banco [V, 28/12 noite]:** 3 políticas novas "Teachers manage own students …" existem, as 3 antigas saíram; funções `teacher_can_access_student` e `log_health_access` existem; políticas de administração, supervisão, coordenação e aluno intactas.
