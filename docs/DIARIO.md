@@ -2,6 +2,11 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-28 (noite): migração 0067 APLICADA pela Lovable
+- **Pedido (autorização "pelo agent"):** `latest_commit_sha` conferido = `4b9d6f6` (inclui a `0067`). Lovable aplicou o SQL sem mudanças (1,8 crédito) e fez o commit `6a8fc35` (registro da migração como `0048_acesso_anamnese_por_personal.sql`, idêntico byte a byte à `0067`, tipos gerados e CHANGELOG).
+- **Conferido por mim no banco [V, 28/12 noite]:** 3 políticas novas "Teachers manage own students …" existem, as 3 antigas saíram; funções `teacher_can_access_student` e `log_health_access` existem; políticas de administração, supervisão, coordenação e aluno intactas.
+- **Pendências:** (1) `anon` ainda pode executar as duas funções (permissão padrão; sem sessão elas não fazem nada); (2) o repositório tem a migração duplicada (`0048` e `0067`, idênticas): não rodar as duas; (3) nunca testei com a sessão de um personal real; (4) passo 2: `trial_screen` libera o personal da unidade; (5) site não publicado.
+
 ## 2026-12-28 (noite): acesso à anamnese por personal: migração `0067` testada sem aplicar
 - **Decisões [V, usuária]:** personal é quem dá a aula; acesso enquanto houver aula não cancelada com ele e até 30 dias depois do fim da última; substituto ganha acesso; visão pública do link fica como está (o Fernando, no `main`, já removeu a visão pública e o interruptor: PR #38).
 - **No `main` do app (`3ae2061`):** arquivo `drizzle/migrations/0067_acesso_anamnese_por_personal.sql` (não aplicado) e o hook que registra a abertura da anamnese. 1107 testes.
