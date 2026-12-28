@@ -2,6 +2,14 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-28 (noite): sync de volta, tela de sync, chave única do WhatsApp e rascunho do aviso de privacidade
+- **Sync do EVO [V, banco, 18:24 UTC]:** voltou nas 4 unidades depois que o código do autenticador foi informado (painel "Conectado", sessão até 29/12 01:21); semana de 21/12 recuperada (2.159 aulas). A janela automática é só a semana corrente: o que ficou parado fora dela não volta sozinho (usar o manual com "Mês"). Ainda 0 ATs futuras.
+- **No `main` do app:** `4bec140` tela de sincronização reorganizada (automática × manual, datas do período, correção de laço de renderização); `919cd16` chave única do WhatsApp (`test_mode`: teste ou real), envio real escrito (recusa sem celular válido e sem link do aviso), botão da ficha mostra o destino, consulta `whatsapp_mode`. 1090 testes. **A chave continua em teste.**
+- **Descoberta [V]:** `unit_privacy_settings.notice_url` NÃO existe (eu havia dito que existia). Por isso o envio real fica bloqueado até a migração (tópico 2).
+- **Não feito / sem Lovable (a usuária pediu para não acionar):** reimplantar `anamnesis-dispatch` e `whatsapp-config`; publicar o site.
+- **Aviso de privacidade:** rascunho 1 em `docs/14-aviso-de-privacidade-rascunho.md`, ajustado ao que o sistema faz (sem "acesso registrado" nem "criptografado", com seções de operadores e de IA, `[CONFIRMAR]` e `[DEPENDE]`). Não publicar antes das decisões e da revisão jurídica.
+- **Pendente (sequência de produção, um tópico por vez):** 1 chave única (feito) → 2 coluna do link do aviso → 3 página do aviso → DPO e operadora nas unidades → acesso/registro → retenção → redeploys e publicação.
+
 ## 2026-12-28: Mensagem 1 (convite do prospect no WhatsApp com aviso de privacidade) no `main` do app (`0f22d6d`)
 - **Entregue [V, `main` de `f19c0ff` para `0f22d6d`, avanço direto, 7 arquivos]:** texto padrão do convite do prospect = Mensagem 1 do documento de LGPD (8 a 10 minutos, aviso de uso dos dados, link do aviso e do formulário); nova variável `{{link_aviso}}` no editor de modelos; `noticeLink` lê `unit_privacy_settings.notice_url` da unidade (só https); sem ele o texto leva "[link do aviso de privacidade em preparação]" e o envio segue em modo teste (decisão da usuária); mensagem de teste do painel usa o marcador sem endereço. 1073 testes, `tsc` limpo, sem migração. Modelos já editados no painel não mudam.
 - **Não feito:** `anamnesis-dispatch` NÃO reimplantada (usuária pediu para não acionar a Lovable agora); sem o redeploy o disparo ainda manda o convite antigo. Site ainda a publicar. Página do aviso (1b) e `notice_url` seguem pendentes (Fernando).
