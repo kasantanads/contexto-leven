@@ -5,6 +5,7 @@ Modelo em `00-como-colaborar.md`.
 ## 2026-12-28 (noite): links curtos no WhatsApp, mesclados, e novo pedido à Lovable
 - **No `main` do app (`641d992`):** formulário `…/p#token=` com token de 32 caracteres (antes `/pre-anamnese`, 64 caracteres; os antigos continuam valendo); aviso `…/aviso/UNIDADE`. E-mail mantém `/pre-anamnese`. 132 arquivos, 1105 testes.
 - **Pedido enviado à Lovable (autorização "sim" da usuária):** reimplantar `anamnesis-dispatch` e `preanamnesis-public`, sem mexer em arquivo nem no banco. Antes do envio: `latest_commit_sha` = `b9f777f` (o `641d992` só reposiciona um comentário).
+- **Resultado [V]:** a Lovable reimplantou `anamnesis-dispatch` e `preanamnesis-public` no `641d992` (0,4 crédito), sem alterar arquivo nem banco. Sem credenciais: `preanamnesis-public` 200 ("Link inválido"), `anamnesis-dispatch` 401.
 - **Falta:** a usuária publicar o site (rotas `/p` e `/aviso`) e refazer o teste de envio.
 
 ## 2026-12-28 (noite): mensagem enviada à Lovable para reimplantar 4 funções
