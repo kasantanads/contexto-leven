@@ -6,6 +6,7 @@ Modelo em `00-como-colaborar.md`.
 - **Conferido antes:** `latest_commit_sha` da Lovable = `746f286` = `main` do app (`last_edited_at` 18:59 UTC). Autorização explícita da usuária ("sim").
 - **Pedido enviado (sem mexer em código nem banco):** reimplantar `anamnesis-dispatch`, `whatsapp-config`, `preanamnesis-public` e `privacy-notice` (nova; pública, `verify_jwt = false` se o projeto exigir). Motivo: o teste da usuária ainda chegou com o texto antigo da mensagem, porque a função implantada era anterior.
 - **Falta:** a usuária publicar o site; depois, novo teste de envio.
+- **Resultado [V, 28/12 noite]:** a Lovable reimplantou as 4 funções (0,5 crédito), sem alterar arquivo nem banco. `privacy-notice` responde 200 sem token (pública; não precisou de entrada no `config.toml`). Sem credenciais: `anamnesis-dispatch` 401, `whatsapp-config` 401. Não testado: a `privacy-notice` devolvendo os dados de uma unidade real.
 
 ## 2026-12-28 (noite): sync de volta, tela de sync, chave única do WhatsApp e rascunho do aviso de privacidade
 - **Sync do EVO [V, banco, 18:24 UTC]:** voltou nas 4 unidades depois que o código do autenticador foi informado (painel "Conectado", sessão até 29/12 01:21); semana de 21/12 recuperada (2.159 aulas). A janela automática é só a semana corrente: o que ficou parado fora dela não volta sozinho (usar o manual com "Mês"). Ainda 0 ATs futuras.
