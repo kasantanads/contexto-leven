@@ -2,6 +2,11 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-28 (noite): mensagem enviada à Lovable para reimplantar 4 funções
+- **Conferido antes:** `latest_commit_sha` da Lovable = `746f286` = `main` do app (`last_edited_at` 18:59 UTC). Autorização explícita da usuária ("sim").
+- **Pedido enviado (sem mexer em código nem banco):** reimplantar `anamnesis-dispatch`, `whatsapp-config`, `preanamnesis-public` e `privacy-notice` (nova; pública, `verify_jwt = false` se o projeto exigir). Motivo: o teste da usuária ainda chegou com o texto antigo da mensagem, porque a função implantada era anterior.
+- **Falta:** a usuária publicar o site; depois, novo teste de envio.
+
 ## 2026-12-28 (noite): sync de volta, tela de sync, chave única do WhatsApp e rascunho do aviso de privacidade
 - **Sync do EVO [V, banco, 18:24 UTC]:** voltou nas 4 unidades depois que o código do autenticador foi informado (painel "Conectado", sessão até 29/12 01:21); semana de 21/12 recuperada (2.159 aulas). A janela automática é só a semana corrente: o que ficou parado fora dela não volta sozinho (usar o manual com "Mês"). Ainda 0 ATs futuras.
 - **No `main` do app:** `4bec140` tela de sincronização reorganizada (automática × manual, datas do período, correção de laço de renderização); `919cd16` chave única do WhatsApp (`test_mode`: teste ou real), envio real escrito (recusa sem celular válido e sem link do aviso), botão da ficha mostra o destino, consulta `whatsapp_mode`. 1090 testes. **A chave continua em teste.**
