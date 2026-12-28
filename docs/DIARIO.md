@@ -2,6 +2,15 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-28 (noite): acesso à anamnese por personal: migração `0067` testada sem aplicar
+- **Decisões [V, usuária]:** personal é quem dá a aula; acesso enquanto houver aula não cancelada com ele e até 30 dias depois do fim da última; substituto ganha acesso; visão pública do link fica como está (o Fernando, no `main`, já removeu a visão pública e o interruptor: PR #38).
+- **No `main` do app (`3ae2061`):** arquivo `drizzle/migrations/0067_acesso_anamnese_por_personal.sql` (não aplicado) e o hook que registra a abertura da anamnese. 1107 testes.
+- **Teste do SQL [V, 28/12 noite, bloco que termina em erro de propósito, nada gravado; conferido depois: função e políticas novas não existem, 0 logs]:**
+  - personal com anamneses de alunos dele: vê 2, referência independente 2; de alunos sem aula com ele vê 0; ao atualizar todas as linhas só 2 de 64 foram afetadas;
+  - personal sem aula na janela vê 0; administrador vê 64;
+  - `log_health_access`: 1 registro para aluno dele (duas chamadas seguidas viram 1), 0 para aluno de outro.
+- **Falta:** OK da usuária para aplicar (pela Lovable ou SQL entregue); passo 2 (`trial_screen` libera o personal da unidade).
+
 ## 2026-12-28 (noite): parágrafos do WhatsApp chegavam colados (corrigido)
 - **Causa [V, código]:** `renderMessage` usava `.replace(/\s+\n/g, "\n")`; `\s` casa quebra de linha e a linha em branco era engolida. Vinha de antes; o texto padrão já tinha os parágrafos.
 - **Correção no `main` do app (`29dfed3`):** só tira espaços/tabs antes da quebra e limita a uma linha em branco; teste novo (convite sai com 3 parágrafos). 1107 testes.
