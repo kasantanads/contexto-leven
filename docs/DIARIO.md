@@ -2,6 +2,11 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-28 (noite): parágrafos do WhatsApp chegavam colados (corrigido)
+- **Causa [V, código]:** `renderMessage` usava `.replace(/\s+\n/g, "\n")`; `\s` casa quebra de linha e a linha em branco era engolida. Vinha de antes; o texto padrão já tinha os parágrafos.
+- **Correção no `main` do app (`29dfed3`):** só tira espaços/tabs antes da quebra e limita a uma linha em branco; teste novo (convite sai com 3 parágrafos). 1107 testes.
+- **Lovable:** `latest_commit_sha` conferido = `29dfed3`; autorização "mescla e pede". `anamnesis-dispatch` reimplantada (0,3 crédito), 401 sem credenciais. Não verificado: a mensagem chegando no WhatsApp (depende do novo teste da usuária).
+
 ## 2026-12-28 (noite): envio manual do WhatsApp sem limite e sem espera no teste
 - **Pedido da usuária:** tirar a espera de 15 min e, depois, o limite de 4 envios. **No `main` do app (`4967b35`):** modo teste sem espera; envio real mantém os 15 min; limite de envios por aula removido nos dois modos (o contador continua gravado). 1106 testes.
 - **Lovable:** antes do envio, `latest_commit_sha` conferido = `4967b35`; autorização da usuária. `anamnesis-dispatch` reimplantada (0,3 crédito), sem alterar arquivo nem banco; sem credenciais responde 401. Não testado: um envio manual de fato.
