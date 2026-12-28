@@ -8,7 +8,7 @@ Fonte: código lido no projeto Lovable em 23/11/2026 (`supabase/functions/_share
 | **Prospect com AT** | Administrador, Coordenador, Supervisor ou Professor **da unidade** (clique: Enviar, Reenviar, Copiar link) | colunas `preanamnesis_*` da aula teste (`student_sessions`) | até o início da aula, no máximo 7 dias | aula futura |
 | **Membro ativo** (D2.3) | os mesmos papéis | tabela `preanamnesis_requests` | 7 dias a cada envio | membro ativo com unidade principal |
 
-- Link `…/pre-anamnese#token=<64 hex>`: o token só existe no endereço, o banco guarda **só o hash**; **uso único**; reenvio troca o link (máx. 3 reenvios, 15 min entre eles); 10 tentativas por 15 min.
+- Link `…/pre-anamnese#token=<64 hex>`: o token só existe no endereço, o banco guarda **só o hash**; **uso único**; reenvio troca o link (sem limite de reenvios desde 28/12/2026; 15 min entre eles só no envio real, sem espera no modo teste); 10 tentativas por 15 min.
 - **Nada é automático:** o envio automático por e-mail está dormente; só há clique da equipe. E-mail em **modo de teste** (vai ao endereço de teste); nenhuma unidade liberada (`units.trial_email_live` = 0). "Copiar link" funciona sem e-mail. [V]
 - Formulário **v2**, uma tela por vez, barra de progresso e cronômetro; saudação com o primeiro nome; ao concluir, tela final e redirecionamento para academialeven.com.br.
 - **Modelos de anamnese** (Configurações): existem modelos separados para Prospect e Aluno, onde se escolhe quais perguntas entram e se editam alguns textos; a seleção é congelada no link. **A tabela `anamnesis_models` está vazia [V]: nenhum modelo foi personalizado, então vale o formulário completo abaixo.**

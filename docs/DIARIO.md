@@ -2,6 +2,11 @@
 
 Modelo em `00-como-colaborar.md`.
 
+## 2026-12-28 (noite): envio manual do WhatsApp sem limite e sem espera no teste
+- **Pedido da usuária:** tirar a espera de 15 min e, depois, o limite de 4 envios. **No `main` do app (`4967b35`):** modo teste sem espera; envio real mantém os 15 min; limite de envios por aula removido nos dois modos (o contador continua gravado). 1106 testes.
+- **Lovable:** antes do envio, `latest_commit_sha` conferido = `4967b35`; autorização da usuária. `anamnesis-dispatch` reimplantada (0,3 crédito), sem alterar arquivo nem banco; sem credenciais responde 401. Não testado: um envio manual de fato.
+- **Atenção:** `docs/07-pre-anamnese-mapa.md` ainda diz "máx. 3 reenvios, 15 min entre eles"; está desatualizado.
+
 ## 2026-12-28 (noite): links curtos no WhatsApp, mesclados, e novo pedido à Lovable
 - **No `main` do app (`641d992`):** formulário `…/p#token=` com token de 32 caracteres (antes `/pre-anamnese`, 64 caracteres; os antigos continuam valendo); aviso `…/aviso/UNIDADE`. E-mail mantém `/pre-anamnese`. 132 arquivos, 1105 testes.
 - **Pedido enviado à Lovable (autorização "sim" da usuária):** reimplantar `anamnesis-dispatch` e `preanamnesis-public`, sem mexer em arquivo nem no banco. Antes do envio: `latest_commit_sha` = `b9f777f` (o `641d992` só reposiciona um comentário).
