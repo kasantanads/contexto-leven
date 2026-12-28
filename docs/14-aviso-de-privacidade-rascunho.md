@@ -1,5 +1,9 @@
 # Aviso de Privacidade da pré-anamnese: rascunho 1 (28/12/2026)
 
+> **Atualização 28/12/2026 (noite): implementado no ramo `feat/aviso-privacidade` do app (`746f286`, ainda não mesclado).**
+> Decisões da usuária: (1) **sem seção de hospedagem e sem seção de IA** e, por isso, sem campos novos nem migração; (2) tudo o que depende de informação da Leven vem do cadastro da unidade, e **o que estiver vazio aparece como "a preencher"**. O texto final está em `supabase/functions/_shared/privacyNotice.ts` do app; este arquivo guarda o raciocínio. Onde este rascunho fala de `[CONFIRMAR]` de hospedagem, IA e sistema externo, vale a decisão acima.
+> **Atenção (registrada, não bloqueia):** o resumo por IA da anamnese hoje envia o conteúdo a um fornecedor de IA (`[V]` 15/12) e esse fato **não consta** do aviso publicado. A revisão jurídica deve decidir se o aviso precisa citá-lo (a LGPD pede transparência sobre os operadores e, em transferência para fora do Brasil, sobre ela).
+
 **Status:** rascunho para revisão da usuária e, depois, revisão jurídica. **Não publicar** antes disso.
 **Base:** seção 2 do documento "Leven - Textos Base - Pré-Anamnese LGPD" (`docs/13-anexo-textos-base-lgpd.md`), ajustada ao que o sistema faz hoje.
 
